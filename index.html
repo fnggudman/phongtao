@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#e9eaec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Phong Táo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Phong Táo</title>
+<style>
+:root{color-scheme:light;--bg:#e9eaec;--pn:#fff;--in:#f4f4f5;--ink:#111214;--mut:#5d6068;--ln:#d5d7db;--ac:#ff4f00;--ok:#0a7f45;--bad:#c8261a;--warn:#a95500;--bar:#c3c6cc}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);height:100%}
+aside{background:#111214;color:#e6e7e9;display:flex;flex-direction:column;padding:18px 10px;overflow:auto}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.01em;padding:0 10px 14px;white-space:nowrap}
+.brand b{color:var(--ac)}
+.grp{font-size:13px;color:#878a91;padding:16px 10px 4px}
+nav a{display:flex;align-items:center;gap:8px;padding:0 10px;min-height:42px;border-radius:8px;color:inherit;text-decoration:none}
+nav a span:first-child{flex:1}
+nav a:hover{background:#ffffff12}
+nav a.on{background:#ffffff22;color:#fff;font-weight:600}
+kbd{font:500 12px/1 "Segoe UI",sans-serif;padding:4px 6px;border-radius:5px;background:#ffffff14;color:#a9acb3}
+.cnt{background:var(--ac);color:#fff;border-radius:99px;font-size:12px;font-weight:600;padding:2px 8px}
+.cnt:empty{display:none}
+.cn2{font-size:13px;color:#878a91}
+.foot{margin-top:auto;font-size:12px;color:#878a91;padding:16px 4px 0;overflow-wrap:anywhere}
+.fb{display:block;width:100%;text-align:left;background:#ffffff10;border:0;color:#e6e7e9;border-radius:8px;padding:8px 10px;margin-top:6px;cursor:pointer;font-size:13px;min-height:36px}
+.fb:hover{background:#ffffff22}
+main{display:flex;flex-direction:column;min-height:0}
+.top{display:flex;gap:16px;align-items:center;padding:10px 28px;background:var(--pn);border-bottom:1px solid var(--ln)}
+.srch{position:relative;flex:1;max-width:680px}
+.srch input{width:100%;height:46px;border-radius:10px;border:1px solid var(--ln);background:var(--in);padding:0 100px 0 14px;font-size:16px}
+.srch input:focus{outline:2px solid var(--ac);border-color:transparent}
+.qk{position:absolute;right:12px;top:13px;font-size:13px;font-weight:600;color:var(--ac);pointer-events:none}
+.res{position:absolute;left:0;right:0;top:52px;background:var(--pn);border:1px solid var(--ln);border-radius:10px;box-shadow:0 12px 32px #0003;z-index:5;overflow:hidden}
+.res div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 10px;padding:10px 14px;cursor:pointer}
+.res div.sel{background:var(--in)}
+.res i{font-style:normal;font-size:13px;color:var(--mut);grid-row:1/3;padding-top:2px}
+.res small{color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.clock{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.view{flex:1;overflow:auto;padding:24px 28px 48px}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:18px;margin:0 0 12px}
+.lead{margin:0 0 20px;color:var(--mut);font-size:17px}
+.lead b{color:var(--ink)}
+.mut{color:var(--mut)}.pos{color:var(--ok)}.neg,.lead b.neg{color:var(--bad)}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.fg span{display:block;color:var(--mut);font-size:14px}
+.fg b{display:block;font-size:26px;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fg small{color:var(--mut);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.al{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--ln);padding:12px 6px;cursor:pointer;border-radius:6px}
+.al:first-of-type{border-top:0}
+.al:hover{background:var(--in)}
+.al b{font-weight:600}.al small{grid-column:2;color:var(--mut);font-size:14px}
+.al em{font-style:normal;color:var(--mut);grid-row:1/3;grid-column:3;align-self:center;font-size:20px}
+.dot{width:10px;height:10px;border-radius:50%;grid-row:1/3;margin-top:7px}
+.dot.bad{background:var(--bad)}.dot.warn{background:var(--warn)}.dot.ok{background:var(--ok)}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:210px}
+.bc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.bc i{width:100%;max-width:44px;background:var(--bar);border-radius:6px 6px 2px 2px}
+.bc.td i{background:var(--ac)}
+.bc em{font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap}
+.bc span{font-size:13px;color:var(--mut)}
+.bc.td em,.bc.td span{color:var(--ink);font-weight:600}
+.welcome{background:#111214;color:#fff;border-radius:12px;padding:20px;margin-bottom:16px}
+.welcome b{color:var(--ac)}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;color:var(--mut);font-weight:500;text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln)}
+td{padding:11px 10px;border-bottom:1px solid var(--ln);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.n,th.n,.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.lnk{cursor:pointer}tr.lnk:hover td{background:var(--in)}
+.form{display:grid;gap:14px;align-content:start}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label,.lbl{display:grid;gap:6px;font-size:14px;color:var(--mut);font-weight:500}
+.lbl{margin-bottom:6px}
+.ck{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink);font-weight:600;font-size:16px}
+.ck input{width:20px;height:20px;padding:0;accent-color:var(--ac);cursor:pointer}
+input,select{height:46px;border:1px solid var(--ln);border-radius:8px;background:var(--in);padding:0 12px;font-size:16px;width:100%;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--ac);outline-offset:0;border-color:transparent}
+.hint{font-size:13px;color:var(--mut);min-height:18px;font-weight:500}
+.hint.ok{color:var(--ok)}.hint.bad{color:var(--bad)}.hint.warn{color:var(--warn)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--ln);background:var(--in);cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn{height:46px;padding:0 18px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--in)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn.sm{height:38px;padding:0 12px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--ln);background:var(--pn);border-radius:99px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:38px}
+.chip:hover{background:var(--in)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--in);white-space:nowrap}
+.tag.ok{background:#0a7f4522;color:var(--ok)}.tag.warn{background:#a9550022;color:var(--warn)}.tag.bad{background:#c8261a1f;color:var(--bad)}.tag.ac{background:#ff4f001f;color:var(--ac)}
+.lk{background:none;border:0;padding:0;font-weight:600;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--ln);text-underline-offset:3px}
+.lk:hover{text-decoration-color:var(--ac)}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--ln)}
+.ln b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ln.tot{border-bottom:1.5px solid var(--ink);font-weight:600}
+.big{font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap;margin-top:4px}
+.sum{position:sticky;top:0}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.imei{font-variant-numeric:tabular-nums;color:var(--mut);letter-spacing:.02em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.meter{height:8px;border-radius:99px;background:var(--in);overflow:hidden;margin-top:6px;max-width:380px}
+.meter i{display:block;height:100%;background:var(--ok)}
+.acts{display:grid;gap:8px}
+ol.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:72px 14px minmax(0,1fr) auto;gap:0 10px;padding:10px 0;position:relative}
+.tl li:not(:last-child)::after{content:"";position:absolute;left:88px;top:26px;bottom:-8px;width:2px;background:var(--ln)}
+.tl time{color:var(--mut);font-size:14px;white-space:nowrap;padding-top:2px}
+.tl .d{width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--c);box-shadow:0 0 0 3px var(--pn);position:relative;z-index:1}
+.tl small{display:block;color:var(--mut);font-size:14px}
+.tl .n{font-weight:600}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(232px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px;align-items:start;margin-top:16px}
+.col{background:#1112140d;border-radius:12px;padding:10px;min-height:280px}
+.col.hov{outline:2px dashed var(--ac)}
+.col h3{font-size:15px;margin:2px 4px 10px;display:flex;justify-content:space-between}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:12px;margin-bottom:8px;cursor:grab}
+.card.over{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.card .t2{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut)}
+.card b{display:block;margin:4px 0 2px}
+.card .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:14px}
+.pay{display:flex;gap:6px}.pay input{width:132px;height:38px}
+tr.ed td{background:#ff4f0012;padding:8px 4px}
+tr.ed input,tr.ed select{height:38px;min-width:84px;padding:0 8px}
+tr.ed #e-n{min-width:120px}
+.ek{display:grid;gap:6px;min-width:150px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:#111214;color:#fff;padding:12px 18px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;z-index:9;max-width:calc(100% - 32px);font-weight:500}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:var(--bad)}
+@media(max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}}
+.mnu,.scrim{display:none}
+.android [data-act=od]{display:none}
+/* ---------- điện thoại ---------- */
+@media(max-width:800px){
+.app{grid-template-columns:minmax(0,1fr)}
+aside{position:fixed;top:0;bottom:0;left:0;width:280px;max-width:86vw;z-index:20;transform:translateX(-105%);transition:transform .2s ease;box-shadow:0 0 40px #0007}
+body.nav aside{transform:none}
+body.nav .scrim{display:block;position:fixed;inset:0;background:#0007;z-index:19}
+nav a{min-height:48px;font-size:17px}
+kbd{display:none}
+.mnu{display:flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;border:1px solid var(--ln);border-radius:10px;background:var(--pn);font-size:22px;cursor:pointer}
+.top{padding:8px 10px;gap:8px}
+.clock,.qk{display:none}
+.srch input{padding-right:14px;height:46px}
+.view{padding:14px 12px 48px}
+h1{font-size:26px}
+.lead{font-size:15px;margin-bottom:14px}
+.two{grid-template-columns:minmax(0,1fr)}
+.figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fg b{font-size:20px}
+.pn{padding:14px;overflow-x:auto}
+.view table{min-width:560px}
+.board{grid-auto-columns:minmax(78vw,1fr)}
+.chips{gap:6px}
+.big{font-size:32px}
+.pay input{width:110px}
+.toast{bottom:16px}
+}
+/* ---------- bản iPhone ---------- */
+body{-webkit-text-size-adjust:100%}
+@media(max-width:800px){input,select,textarea{font-size:16px!important}/* nhỏ hơn thì iPhone tự phóng to khi gõ */
+aside{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.top{padding-top:calc(8px + env(safe-area-inset-top))}
+.view{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+body:not(.nav) aside{box-shadow:none}
+.toast{bottom:calc(16px + env(safe-area-inset-bottom))}}
+#pt-panel{position:fixed;inset:0;z-index:50;background:#111214cc;display:grid;place-items:center;padding:20px;overflow:auto}
+#pt-panel>div{background:var(--pn);border-radius:16px;padding:22px;width:100%;max-width:420px;display:grid;gap:12px}
+#pt-panel h2,#pt-panel p,#pt-panel ol{margin:0}#pt-panel ol{padding-left:22px;display:grid;gap:8px}
+#pt-panel .w{color:var(--bad);font-weight:600}#pt-panel .btn{min-height:48px;justify-content:center}
+</style>
+</head><body>
+<div class="app">
+<aside><div class="brand">PHONG <b>TÁO</b></div>
+<nav id="nav">
+<a href="#tong-quan" data-r="tong-quan"><span>Tổng quan</span></a>
+<div class="grp">Giao dịch</div>
+<a href="#nhap" data-r="nhap"><span>Nhập máy</span><kbd>F2</kbd></a>
+<a href="#ban" data-r="ban"><span>Bán máy</span><kbd>F3</kbd></a>
+<a href="#sua" data-r="sua"><span>Sửa chữa</span><span class="cnt" id="c-sua"></span><kbd>F4</kbd></a>
+<a href="#thu-chi" data-r="thu-chi"><span>Thu / Chi</span><kbd>F5</kbd></a>
+<div class="grp">Quản lý</div>
+<a href="#da-ban" data-r="da-ban"><span>Đã bán</span></a>
+<a href="#kho" data-r="kho"><span>Kho máy</span><span class="cn2" id="c-kho"></span></a>
+<a href="#sim" data-r="sim"><span>Kho SIM</span><span class="cn2" id="c-sim"></span><kbd>F6</kbd></a>
+<a href="#linh-kien" data-r="linh-kien"><span>Kho linh kiện</span><span class="cn2" id="c-lk"></span></a>
+<a href="#cong-no" data-r="cong-no"><span>Công nợ</span><span class="cnt" id="c-no"></span></a>
+</nav>
+<div class="foot"><div id="bk">Đang mở dữ liệu…</div><button class="fb" data-act="bk">Sao lưu ra USB / thư mục…</button><button class="fb" data-act="od">Mở thư mục dữ liệu</button></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main>
+<div class="top"><button class="mnu" id="mnu" type="button" aria-label="Mở menu">☰</button><div class="srch"><input id="q" placeholder="Quét / gõ IMEI, SĐT, số SIM, tên khách, mã phiếu…  (Ctrl K)" autocomplete="off" aria-label="Tìm kiếm"><span id="qk" class="qk"></span><div id="res" class="res" hidden></div></div><div class="clock" id="clk"></div></div>
+<div class="view" id="v"></div>
+</main></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="web.js"></script>
+<script>
+{
+/* ---------- tiện ích ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const D=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+Date.prototype.toJSON=function(){return ymd(this)};
+const DK=new Set(['in','d','due','rc','done','dt']);
+const toDate=s=>new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10),12);
+const revive=o=>JSON.parse(JSON.stringify(o),(k,v)=>DK.has(k)&&typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?toDate(v):v);
+const age=d=>Math.round((D(0)-d)/864e5);
+const ddmm=d=>d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'});
+const dfull=d=>d.toLocaleDateString('vi-VN');
+const fd=d=>{const a=age(d);return a===0?'Hôm nay':a===1?'Hôm qua':a===-1?'Ngày mai':ddmm(d)};
+const vnd=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
+const tr=n=>(n/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1})+'tr';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fp=p=>String(p||'').replace(/^(\d{4})(\d{3})(\d+)$/,'$1 $2 $3');
+const fold=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const now=()=>new Date().toTimeString().slice(0,5);
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const luhn=b=>{let s=0;for(let i=0;i<14;i++){let n=+b[13-i];if(i%2===0){n*=2;if(n>9)n-=9}s+=n}return b+(10-s%10)%10};
+const okImei=s=>/^\d{15}$/.test(s)&&luhn(s.slice(0,14))===s;
+/* Số tiền: "10.5" = 10.500.000đ (triệu) · tối đa 5 chữ số = nghìn (1300 = 1.300.000đ, 80 = 80.000đ) · từ 6 chữ số = đúng số đó */
+const money=v=>{v=String(v).trim();if(/^\d{1,3}[.,]\d{1,2}$/.test(v))return Math.round(parseFloat(v.replace(',','.'))*1e6);const d=v.replace(/\D/g,'');if(!d)return 0;if(/^\d{1,3}([.,]\d{3})+$/.test(v)&&+d>=10000)return +d;/* "80.000", "2.400.000" = đúng số đó */return d.length<=5?+d*1000:+d};
+const nextCode=()=>'PT'+String(Math.max(0,...dev.filter(d=>/^PT\d+$/.test(d.i)).map(d=>+d.i.slice(2)))+1).padStart(4,'0');
+const devLabel=d=>/^PT\d+$/.test(d.i)?`Không có IMEI · mã ${d.i}`:`IMEI ${d.i}`;
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const SS={nhan:'Mới nhận',sua:'Đang sửa',cho:'Chờ linh kiện',xong:'Xong, chờ khách',tra:'Đã thanh toán'},SK=Object.keys(SS);
+const OPEN=s=>s==='nhan'||s==='sua'||s==='cho';
+const MODELS=['iPhone 7','iPhone 8','iPhone X','iPhone XS','iPhone SE 2','iPhone 11','iPhone 12'];
+const CAPS=['32GB','64GB','128GB','256GB','512GB'];const NW=['Viettel','Vina','Mobi','iTel','Vietnamobile'];
+const pref=n=>{const p=n.slice(0,3);if(/^(086|09[678]|03\d)$/.test(p))return 'Viettel';if(/^(08[1-58]|09[14])$/.test(p))return 'Vina';if(/^(089|09[03]|07\d)$/.test(p))return 'Mobi';if(p==='087')return 'iTel';if(/^(092|05[268])$/.test(p))return 'Vietnamobile';return ''};
+
+/* ---------- cầu nối với phần mềm (C#) ---------- */
+const api=(()=>{if(window.PTWeb)return window.PTWeb;/* bản iPhone: web.js */const A=window.PTAndroid;/* bản Android: gọi đồng bộ qua cầu nối Java */
+if(A)return (cmd,args)=>new Promise((res,rej)=>setTimeout(()=>{try{const m=JSON.parse(A.call(cmd,JSON.stringify(args===undefined?null:args)));m.ok?res(m.result):rej(new Error(m.error||'Lỗi'))}catch(e){rej(e)}},0));
+const W=window.chrome&&window.chrome.webview;let n=0;const P=new Map();
+if(W)W.addEventListener('message',e=>{const m=e.data,p=P.get(m.id);if(p){P.delete(m.id);m.ok?p.res(m.result):p.rej(new Error(m.error||'Lỗi'))}});
+return (cmd,args)=>W?new Promise((res,rej)=>{const id=++n;P.set(id,{res,rej});W.postMessage({id,cmd,args})}):Promise.resolve(null)})();
+
+const copyText=t=>window.PTAndroid?api('copy',{text:t}):navigator.clipboard.writeText(t);
+if(window.PTAndroid)document.documentElement.classList.add('android');
+
+/* ---------- dữ liệu ---------- */
+const dev=[],cust=[],tk=[],debt=[],led=[],sims=[],parts=[],out=[],ctv=[];/* ctv: cộng tác viên {id,n,hh} *//* out: xuất kho linh kiện không qua bán/sửa (tặng, hỏng…), không tốn tiền mặt nhưng trừ lãi */
+const DB={dev,cust,tk,debt,led,sims,parts,out,ctv},KEY={dev:'i',cust:'p',tk:'id',debt:'id',led:'id',sims:'id',parts:'id',out:'id',ctv:'id'};
+let ps='',bf='all',bo=false,bfrom='',bto='',pe='',le='',pk='',ke='',de='',pre='',prePh='',kf='all',sf='all',se=-1,lday='',fresh=true,saved={},loaded=false;
+const snapshot=()=>{const ch={};let any=false;for(const k in DB){const m=saved[k]||(saved[k]=new Map()),seen=new Set(),up=[];
+for(const r of DB[k]){const id=String(r[KEY[k]]);seen.add(id);const j=JSON.stringify(r);if(m.get(id)!==j){up.push({id,data:JSON.parse(j)});m.set(id,j)}}
+const del=[...m.keys()].filter(id=>!seen.has(id));del.forEach(id=>m.delete(id));if(up.length||del.length){ch[k]={up,del};any=true}}return any?ch:null};
+const persist=()=>{if(!loaded)return;const ch=snapshot();if(!ch)return;api('save',ch).catch(e=>{for(const k in ch)saved[k]=new Map();toast('LỖI LƯU DỮ LIỆU: '+e.message,1)})};
+
+const cname=p=>(cust.find(c=>c.p===p)||{}).n||fp(p);
+const tn=t=>t.nm||cname(t.cu);
+const sn=s=>s.nm||cname(s.cu);
+const dn=x=>x.nm||cname(x.cu);
+const cost=c=>c.ip+sum(c.rep||[],r=>r.c)+((c.sold&&c.sold.g)||0)+((c.sold&&c.sold.hh)||0);/* g = giá vốn bộ sạc tặng kèm · hh = hoa hồng cộng tác viên */
+const cycles=d=>[...(d.hist||[]),d];
+const over=t=>OPEN(t.s)&&age(t.due)>0;
+const lai=a=>sum(dev.flatMap(cycles).filter(c=>c.sold&&age(c.sold.d)===a),c=>c.sold.p-cost(c))+sum(tk.filter(t=>t.s==='tra'&&t.done&&age(t.done)===a),t=>t.p-(t.c||0))+sum(sims.filter(s=>s.sp&&age(s.d)===a),s=>s.sp-s.ip);
+/* Doanh thu / vốn của hàng bán trong ngày (máy, phiếu sửa đã thanh toán, SIM; tiền nạp SIM tính cả 2 bên) */
+const dayStats=a=>{const ok=d=>a==null||age(d)===a,D1=dev.flatMap(cycles).filter(c=>c.sold&&ok(c.sold.d)),T1=tk.filter(t=>t.s==='tra'&&t.done&&ok(t.done)),S1=sims.filter(s=>s.sp&&s.d&&ok(s.d)),O1=out.filter(o=>o.sp&&ok(o.dt));
+return {rev:sum(D1,c=>c.sold.p)+sum(T1,t=>t.p)+sum(S1,s=>s.sp+(s.nap||0))+sum(O1,o=>o.sp),cost:sum(D1,cost)+sum(T1,t=>t.c||0)+sum(S1,s=>s.ip+(s.nap||0))+sum(O1,o=>o.a),dv:D1.length,tk:T1.length,sim:S1.length,pk:sum(O1,o=>o.q)}};
+const ledOf=day=>led.filter(l=>ymd(l.dt)===day);
+const addLed=(k,a,n,h)=>{const e={id:uid('L'),dt:D(0),t:now(),k,a,n,h:h||'TM'};led.push(e);return e};
+/* Khoản ghi tay ở "Ghi khoản khác" (đơn cũ chưa có cờ x thì nhận theo nội dung không phải do app tự ghi) */
+const isKhac=l=>l.x===1||(l.x===undefined&&!/^(Nhập |Bán |Trả máy |Thu nợ |Trả nợ |Điều chỉnh SIM|Sửa |Linh kiện )/.test(l.n||''));
+/* Linh kiện: chọn từ kho (chỉ hiện loại còn hàng) */
+const ptSel=id=>`<select id="${id}"><option value="">Không lấy từ kho (mua ngoài)</option>${parts.filter(p=>p.q>0).sort((a,b)=>a.n.localeCompare(b.n,'vi')).map(p=>`<option value="${p.id}">${esc(p.n)} · còn ${p.q} · ${vnd(p.ip)}</option>`).join('')}</select>`;
+const ptPick=(sel,costEl,textEl)=>{$(sel).onchange=()=>{const p=parts.find(x=>x.id===$(sel).value);if(!p)return;const c=$(costEl);c.value=p.ip.toLocaleString('vi-VN');c.dispatchEvent(new Event('input',{bubbles:true}));const t=textEl&&$(textEl);if(t&&!t.value.trim())t.value='Thay '+p.n.replace(/^(\S+)/,s=>s.toLowerCase())}};
+const addCust=(p,n)=>{let c=cust.find(x=>x.p===p);if(!c)cust.push(c={p,n:n||'Khách lẻ'});else if(n)c.n=n;return c};
+const wd=d=>['CN','T2','T3','T4','T5','T6','T7'][d.getDay()];
+const wEnd=s=>{const e=new Date(s.d);e.setMonth(e.getMonth()+s.w);return e};
+const seg=g=>{const b=$(`.seg[data-g=${g}] [aria-pressed=true]`);return b?b.dataset.v:''};
+const dueTxt=d=>{const a=age(d);return a>0?`Quá hạn ${a} ngày`:a===0?'Hôm nay':`Còn ${-a} ngày`};
+let tt;const toast=(m,err)=>{const t=$('#toast');t.textContent=m;t.classList.toggle('err',!!err);t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),err?6000:2600)};
+const tlRows=ev=>ev.map(e=>`<li style="--c:var(--${{in:'ink',fix:'warn',out:'ok',tk:'ac'}[e.k]})"><time>${fd(e.d)}</time><i class="d"></i><div>${e.r?`<button class="lk" data-go="${e.r}">${esc(e.t)}</button>`:`<b>${esc(e.t)}</b>`}${e.s?`<small>${esc(e.s)}</small>`:''}</div><span class="n ${e.a<0?'neg':e.a>0?'pos':'mut'}">${e.a<0?'−'+vnd(-e.a):e.a>0?'+'+vnd(e.a):'Miễn phí'}</span></li>`).join('');
+const evs=c=>[{d:c.in,k:'in',t:c.from?`Nhập từ ${cname(c.from)}`:'Nhập kho',a:-c.ip,r:c.from?'khach-'+c.from:''},...(c.rep||[]).map(r=>({d:r.d,k:'fix',t:r.t,a:-r.c})),...(c.sold?[{d:c.sold.d,k:'out',t:`Bán cho ${sn(c.sold)}`,s:c.sold.w?`Bảo hành ${c.sold.w} tháng`:'Không bảo hành',a:c.sold.p,r:c.sold.cu?'khach-'+c.sold.cu:''}]:[])];
+const ledRows=a=>a.length?`<table><tbody>${a.map(l=>l.id===le?`<tr class="ed"><td style="width:92px"><input id="e-lt" type="time" value="${esc(l.t)}" aria-label="Giờ"></td><td><select id="e-lk" aria-label="Loại" style="width:auto"><option value="thu"${l.k==='thu'?' selected':''}>Thu</option><option value="chi"${l.k==='chi'?' selected':''}>Chi</option></select> <input id="e-ln" value="${esc(l.n)}" style="min-width:220px" aria-label="Nội dung"></td><td class="n"><input id="e-la" class="mny" value="${l.a.toLocaleString('vi-VN')}" inputmode="decimal" aria-label="Số tiền"></td><td><div class="pay"><button class="btn sm pri" data-act="lsave">Lưu</button><button class="btn sm" data-act="lcancel">Hủy</button><button class="btn sm" data-act="ldel">Xóa</button></div></td></tr>`
+:`<tr><td class="mut" style="width:60px">${l.t}</td><td>${esc(l.n)} <span class="tag">${l.h==='CK'?'CK':'TM'}</span></td><td class="n ${l.k==='thu'?'pos':'neg'}">${l.k==='thu'?'+':'−'}${vnd(l.a)}</td><td style="width:60px"><button class="btn sm" data-act="ledit" data-v="${l.id}">Sửa</button></td></tr>`).join('')}</tbody></table>`:'<p class="mut">Chưa có giao dịch.</p>';
+/* Sổ của ngày đang xem dạng chữ (mới nhất ở trên, giống màn hình) */
+const ledText=()=>{const day=lday||ymd(D(0)),L=ledOf(day),s=k=>sum(L.filter(l=>l.k===k),l=>l.a),T=s('thu'),C=s('chi'),cash=sum(L.filter(l=>l.h!=='CK'),l=>l.k==='thu'?l.a:-l.a);
+return `SỔ THU/CHI NGÀY ${dfull(toDate(day))}\n\n`+L.slice().reverse().map(l=>`${l.t}\t${l.n} (${l.h==='CK'?'CK':'TM'})\t${l.k==='thu'?'+':'−'}${vnd(l.a)}`).join('\n')
++`\n\nTổng thu: ${vnd(T)} (${L.filter(l=>l.k==='thu').length} khoản)\nTổng chi: ${vnd(C)} (${L.filter(l=>l.k==='chi').length} khoản)\nTiền mặt ròng: ${cash<0?'−':''}${vnd(Math.abs(cash))}\n`};
+const saveLed=()=>{const l=led.find(x=>x.id===le);if(!l)return;const av=$('#e-la').value.trim(),a=money(av),n=$('#e-ln').value.trim(),t=$('#e-lt').value;
+if(!a&&av.replace(/\D/g,'')!=='0'){toast('Thiếu số tiền');$('#e-la').focus();return}if(!n){toast('Thiếu nội dung');$('#e-ln').focus();return}
+if(l.x===undefined)l.x=isKhac(l)?1:0;/* giữ nguyên loại khoản (tự động / khác) dù đổi nội dung */
+Object.assign(l,{k:$('#e-lk').value,a,n,t:/^\d\d:\d\d$/.test(t)?t:l.t});le='';toast('Đã lưu khoản thu/chi');render()};
+const V={},B={};
+
+/* ---------- Tổng quan ---------- */
+V['tong-quan']=()=>{
+const S=dayStats(null),simSt=sims.filter(s=>!s.sp),st=dev.filter(d=>!d.sold);
+const K=led.filter(isKhac),kChi=sum(K.filter(l=>l.k==='chi'),l=>l.a)+sum(out.filter(o=>!o.sp),o=>o.a),kThu=sum(K.filter(l=>l.k==='thu'),l=>l.a),LN=S.rev-S.cost-kChi+kThu;
+const nThu=debt.filter(x=>x.k==='thu'&&x.a>0),nTra=debt.filter(x=>x.k==='tra'&&x.a>0);
+const empty=!dev.length&&!sims.length&&!tk.length&&!led.length;
+return `<h1>Tổng quan</h1>
+<p class="lead">Tính trên toàn bộ thời gian từ khi dùng phần mềm</p>
+${empty?`<div class="welcome"><h2>Chào mừng đến với Phong Táo</h2>Dữ liệu đang trống. Bắt đầu bằng <b>F2</b> nhập máy, <b>F6</b> nhập SIM, hoặc <b>F4</b> nhận máy sửa. Mọi thứ tự lưu trong máy này. Nhớ bấm Sao lưu ra file thường xuyên.</div>`:''}
+<div class="figs"><div class="pn fg"><span>Vốn</span><b>${vnd(S.cost)}</b><small>Giá vốn của hàng đã bán</small></div>
+<div class="pn fg"><span>Doanh thu</span><b>${vnd(S.rev)}</b><small>${S.dv} máy · ${S.tk} phiếu sửa · ${S.sim} SIM${S.pk?` · ${S.pk} phụ kiện`:''}</small></div>
+<div class="pn fg"><span>Lợi nhuận</span><b class="${LN<0?'neg':'pos'}">${vnd(LN)}</b><small>Doanh thu − Vốn${kChi?' − chi khác '+vnd(kChi):''}${kThu?' + thu khác '+vnd(kThu):''}</small></div>
+<div class="pn fg"><span>Vốn trong kho</span><b>${vnd(sum(st,cost)+sum(simSt,s=>s.ip)+sum(parts,p=>Math.max(0,p.q)*p.ip))}</b><small>${st.length} máy · ${simSt.length} SIM · ${sum(parts,p=>Math.max(0,p.q))} linh kiện đang tồn</small></div>
+<button class="pn fg" data-go="cong-no" style="text-align:left;cursor:pointer;font:inherit;color:inherit"><span>Công nợ</span><b class="${nThu.length?'neg':''}">${vnd(sum(nThu,x=>x.a))}</b><small>${nThu.length} khách đang nợ shop${nTra.length?` · shop nợ ${vnd(sum(nTra,x=>x.a))}`:''}</small></button></div>`};
+
+/* ---------- Hồ sơ IMEI ---------- */
+V.imei=i=>{const d=dev.find(x=>x.i===i);
+if(!d)return `<h1>Không tìm thấy máy</h1><p class="lead">IMEI ${esc(i)} chưa có trong hệ thống.</p><button class="btn pri" data-go="nhap" data-pre="${esc(i)}">Nhập máy với IMEI này</button>`;
+const tks=tk.filter(t=>t.i===d.i),ev=[...(d.hist||[]).flatMap(evs),...evs(d),...tks.map(t=>({d:t.rc,k:'tk',t:`Phiếu ${t.id}: ${t.x}`,s:SS[t.s],a:t.p,r:'sua'}))].sort((a,b)=>a.d-b.d);
+const stt=d.sold?`<span class="tag ok">Đã bán ${fd(d.sold.d).toLowerCase()}</span>`:`<span class="tag ${age(d.in)>30?'warn':''}">Trong kho ${age(d.in)} ngày</span>`;
+const fixing=tks.some(t=>t.s!=='tra')?'<span class="tag ac">Đang ở quầy sửa</span>':'';
+let wb='';if(d.sold&&d.sold.w){const e=wEnd(d.sold),left=Math.round((e-D(0))/864e5),tot=Math.round((e-d.sold.d)/864e5)||1;
+wb=left>0?`<div><b>Bảo hành còn ${left} ngày</b> <span class="mut">· hết hạn ${dfull(e)}</span><div class="meter"><i style="width:${left/tot*100}%"></i></div></div>`:`<div><b class="neg">Hết bảo hành</b> <span class="mut">từ ${dfull(e)}</span></div>`}
+const cs=cost(d),sp=d.sold?d.sold.p:d.lp,wc=sum(tks,t=>(t.c||0)-t.p),pr=sp-cs-Math.max(0,wc);
+return `<div class="pn hd"><div><h1>${esc(d.m)} ${esc(d.c)}</h1><div class="imei">${devLabel(d)}</div><div class="meta"><span class="tag">${esc(d.col)}</span>${d.bat?`<span class="tag">Pin ${d.bat}%</span>`:''}${stt}${fixing}</div>${wb}</div>
+<div class="acts">${d.sold?`<button class="btn" data-go="sua" data-pre="${d.i}">Nhận bảo hành / sửa</button>`:`<button class="btn pri" data-go="ban" data-pre="${d.i}">Bán máy này</button>`}<button class="btn" data-act="copy" data-v="${d.i}">Sao chép IMEI</button></div></div>
+<div class="two" style="margin-top:16px"><div class="pn"><h2>Dòng đời máy</h2><ol class="tl">${tlRows(ev)}</ol>
+${d.sold?'':`<form class="form" id="f-rep" autocomplete="off" style="margin-top:16px;border-top:1px solid var(--ln);padding-top:16px"><h2 style="margin:0">Ghi chi phí sửa / thay linh kiện</h2><label>Linh kiện trong kho${ptSel('r-pt')}</label><div class="row"><label>Nội dung<input id="r-t" placeholder="Thay pin, thay màn…"></label><label>Chi phí<input id="r-c" class="mny" inputmode="decimal" placeholder="450 = 450.000đ"><span class="hint"></span></label></div><div><button class="btn">Ghi chi phí</button></div></form>`}</div>
+<div class="pn"><h2>${d.sold?'Lãi thực của máy này':'Lãi dự kiến'}</h2><div class="ln"><span>Giá nhập</span><b>${vnd(d.ip)}</b></div>${(d.rep||[]).map(r=>`<div class="ln"><span>+ ${esc(r.t)}</span><b>${vnd(r.c)}</b></div>`).join('')}${d.sold&&d.sold.g?`<div class="ln"><span>+ Bộ sạc tặng</span><b>${vnd(d.sold.g)}</b></div>`:''}${d.sold&&d.sold.hh?`<div class="ln"><span>+ Hoa hồng CTV ${esc(d.sold.nm)}</span><b>${vnd(d.sold.hh)}</b></div>`:''}
+<div class="ln tot"><span>Giá vốn</span><b>${vnd(cs)}</b></div><div class="ln"><span>${d.sold?'Giá bán':'Giá niêm yết'}</span><b>${vnd(sp)}</b></div>${wc>0?`<div class="ln"><span>− Chi phí bảo hành sau bán</span><b>${vnd(wc)}</b></div>`:''}
+<div class="big ${pr>=0?'pos':'neg'}">${pr>=0?'+':'−'}${vnd(Math.abs(pr))}</div><p class="note">Biên lãi ${sp?(pr/sp*100).toFixed(1):0}%${d.hist?` · máy quay lại shop lần ${d.hist.length+1}`:''}</p></div></div>`};
+B.imei=i=>{const f=$('#f-rep');if(!f)return;const d=dev.find(x=>x.i===i);
+f.onsubmit=e=>{e.preventDefault();const t=$('#r-t').value.trim(),c=money($('#r-c').value);if(!t||!c){toast('Nhập nội dung và chi phí');return}
+const pt=parts.find(p=>p.id===$('#r-pt').value);d.rep=d.rep||[];d.rep.push({d:D(0),t,c});
+if(pt)pt.q-=1;else addLed('chi',c,`Sửa ${d.m} ${d.c}: ${t}`);toast(`Đã ghi ${vnd(c)} vào giá vốn${pt?` · kho ${pt.n} còn ${pt.q}`:''}`);render()};
+ptPick('#r-pt','#r-c','#r-t')};
+
+/* ---------- Khách hàng ---------- */
+V.khach=p=>{const c=cust.find(x=>x.p===p)||{p,n:'Khách mới'};
+const b=dev.filter(d=>d.sold&&d.sold.cu===p),s=dev.filter(d=>d.from===p),t=tk.filter(x=>x.cu===p),db=debt.filter(x=>x.cu===p&&x.a>0);
+const dl=(a,f)=>`<table><tbody>${a.map(d=>`<tr class="lnk" data-go="imei-${d.i}"><td>${esc(d.m)} ${esc(d.c)} <span class="mut">${esc(d.col)}</span></td><td class="n">${f(d)}</td></tr>`).join('')}</tbody></table>`;
+return `<h1>${esc(c.n)}</h1><p class="lead">${fp(p)}${db.map(x=>` · <b class="neg">${x.k==='thu'?'Đang nợ shop ':'Shop đang nợ '}${vnd(x.a)}</b>`).join('')}</p>
+<div class="figs"><div class="pn fg"><span>Đã mua</span><b>${b.length} máy</b><small>${vnd(sum(b,d=>d.sold.p))}</small></div><div class="pn fg"><span>Sửa chữa</span><b>${t.length} phiếu</b><small>${vnd(sum(t,x=>x.p))}</small></div></div>
+<div class="two"><div class="pn"><h2>Máy đã mua</h2>${b.length?dl(b,d=>vnd(d.sold.p)):'<p class="mut">Chưa mua máy nào.</p>'}${s.length?`<h2 style="margin-top:20px">Máy bán cho shop</h2>${dl(s,d=>vnd(d.ip))}`:''}</div>
+<div class="pn"><h2>Phiếu sửa</h2>${t.map(x=>`<div class="ln"><span>${x.id} · ${esc(x.m)}<br><small class="mut">${esc(x.x)}</small></span><span><span class="tag">${SS[x.s]}</span></span></div>`).join('')||'<p class="mut">Chưa có phiếu sửa.</p>'}
+<div class="acts" style="margin-top:16px"><button class="btn pri" data-go="ban" data-ph="${p}">Bán máy cho khách này</button><button class="btn" data-go="sua" data-ph="${p}">Nhận sửa cho khách này</button></div></div></div>`};
+
+/* ---------- Bán máy ---------- */
+V.ban=()=>{const ch=parts.find(p=>fold(p.n)===fold('Bộ sạc'));return `<h1>Bán máy</h1><p class="lead">Quét hoặc chọn máy, giá lấy theo giá niêm yết. Mua kèm SIM, tặng sạc ngay trong một đơn.</p>
+<form class="pn form" id="f-ban" autocomplete="off" style="max-width:760px">
+<label>IMEI / mã máy<input id="b-i" list="stk" placeholder="Quét IMEI, hoặc chọn máy trong danh sách"><span class="hint" id="b-h"></span></label>
+<datalist id="stk">${dev.filter(d=>!d.sold).map(d=>`<option value="${d.i}">${esc(d.m)} ${esc(d.c)} ${esc(d.col)} · ${vnd(d.lp)}</option>`).join('')}</datalist>
+<label>Tên khách<input id="b-n" list="ctvl" placeholder="Để trống = Khách lẻ"></label><datalist id="ctvl">${ctv.map(c=>`<option value="${esc(c.n)}">Cộng tác viên · hoa hồng ${vnd(c.hh)}</option>`).join('')}</datalist>
+<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:46px"><label class="ck"><input type="checkbox" id="b-ctv"> Khách là cộng tác viên (trừ hoa hồng)</label><label id="b-hhw" style="display:flex;align-items:center;gap:8px" hidden>Hoa hồng<input id="b-hh" class="mny" inputmode="numeric" value="350" style="width:120px"></label></div>
+<div><div class="lbl">+ Mua kèm thêm</div><div class="chips" style="gap:22px"><label class="ck"><input type="checkbox" id="b-sim"> SIM</label><label class="ck"><input type="checkbox" id="b-ch"${ch&&ch.q>0?'':' disabled'}> Bộ sạc (tặng)${ch?` <span class="mut">· còn ${Math.max(0,ch.q)} bộ</span>`:' <span class="mut">· chưa có trong Kho linh kiện</span>'}</label></div></div>
+<div id="b-sbox" class="form" style="gap:12px;border:2px solid var(--ac);border-radius:12px;padding:16px" hidden><h2 style="margin:0">Bán SIM</h2>
+<div class="row"><label>Số SIM<input id="b-sn" inputmode="numeric" list="simls2" placeholder="Gõ vài số cuối"><span class="hint" id="b-snh"></span></label><label>Giá SIM<input id="b-sp" class="mny" inputmode="numeric" placeholder="100 = 100.000đ"><span class="hint"></span></label><label>Nạp vào SIM<input id="b-sr" class="mny" inputmode="numeric" value="0"><span class="hint"></span></label></div>
+<datalist id="simls2">${sims.filter(s=>!s.sp).map(s=>`<option value="${s.n}">${fp(s.n)} · ${s.nw}</option>`).join('')}</datalist>
+<div id="b-sl"></div><button type="button" class="btn" id="b-sadd">+ Thêm SIM khác vào đơn</button></div>
+<div class="pn" id="b-tot" style="background:var(--in)"></div>
+<div><div class="lbl">Bảo hành</div><div class="seg" data-g="w">${[0,3,6,12].map(w=>`<button type="button" data-v="${w}" aria-pressed="${w===6}">${w?w+' tháng':'Không'}</button>`).join('')}</div></div>
+<div><div class="lbl">Thanh toán</div><div class="seg" data-g="pay"><button type="button" data-v="du" aria-pressed="true">Trả đủ</button><button type="button" data-v="truoc" aria-pressed="false">Đưa trước</button></div></div>
+<div class="row" id="b-dep" hidden><label>Số tiền đưa trước<input id="b-d" class="mny" inputmode="decimal" placeholder="500 = 500.000đ"><span class="hint"></span></label><label>Hẹn trả phần còn thiếu<input id="b-due" type="date" value="${ymd(D(-7))}"></label></div>
+<div class="hint warn" id="b-owe" hidden></div>
+<button class="btn pri">Hoàn tất bán</button></form>`};
+B.ban=()=>{const fi=$('#b-i'),nm=$('#b-n'),f=$('#f-ban'),ck=$('#b-sim'),cg=$('#b-ch'),box=$('#b-sbox'),si=$('#b-sn'),sp=$('#b-sp'),sr=$('#b-sr');let cuP='';const cart=[];
+const key=()=>{const v=fi.value.trim().toUpperCase();return /^PT\d+$/.test(v)?v:v.replace(/\D/g,'')};
+const cur=()=>dev.find(x=>!x.sold&&x.i===key());
+const free=x=>!x.sp&&!cart.some(c=>c.s===x);
+const simCur=()=>{const d=si.value.replace(/\D/g,'');if(d.length<3)return null;const m=sims.filter(x=>free(x)&&x.n.endsWith(d));return m.length===1?m[0]:sims.find(x=>free(x)&&x.n===d)||null};
+/* SIM đang gõ dở (chưa bấm Thêm) vẫn tính vào đơn */
+const pending=()=>{const s=simCur(),p=money(sp.value);return ck.checked&&s&&p?{s,sp:p,nap:money(sr.value)}:null};
+const cv=$('#b-ctv'),hhIn=$('#b-hh');let autoCtv=false;
+const ctvOf=n=>ctv.find(c=>fold(c.n)===fold(n.trim()));
+nm.addEventListener('input',()=>{const c=ctvOf(nm.value);if(c){cv.checked=true;autoCtv=true;hhIn.value=String(c.hh/1000)}else if(autoCtv){cv.checked=false;autoCtv=false}});
+cv.addEventListener('change',()=>{autoCtv=false});
+const items=()=>{const d=cur(),L=ck.checked?cart.slice():[],pd=pending(),hh=d&&cv.checked?Math.min(money(hhIn.value),d.lp):0;if(pd)L.push(pd);return {d,L,hh,T:(d?d.lp-hh:0)+sum(L,x=>x.sp+x.nap)}};
+const upd=()=>{const d=cur(),h=$('#b-h');
+if(d){h.textContent=`${d.m} ${d.c} · ${d.col}${d.bat?' · pin '+d.bat+'%':''} · giá niêm yết ${vnd(d.lp)}`;h.className='hint ok'}
+else{const dg=key(),sd=dev.find(x=>x.i===dg);h.textContent=sd&&sd.sold?`Máy này đã bán ${fd(sd.sold.d).toLowerCase()} cho ${sn(sd.sold)}`:dg.length>=6?'Không có máy này trong kho':'';h.className='hint'+(dg.length>=6?' bad':'')}
+box.hidden=!ck.checked;
+const s=simCur(),sh=$('#b-snh'),dd=si.value.replace(/\D/g,'');
+if(s){sh.textContent=`${fp(s.n)} · ${s.nw}`;sh.className='hint ok';if(!sp.value){const last=sims.filter(x=>x.sp&&x.nw===s.nw).sort((a,b)=>b.d-a.d)[0];sp.value=String((last?last.sp:100000)/1000);sp.dispatchEvent(new Event('input',{bubbles:true}))}}
+else{const m=dd.length>=3?sims.filter(x=>free(x)&&x.n.endsWith(dd)).length:0;sh.textContent=!dd?'':m>1?`${m} SIM khớp, gõ thêm số`:'Không có trong kho';sh.className='hint'+(dd&&m<2?' bad':'')}
+$('#b-sl').innerHTML=cart.map((c,i)=>`<div class="ln"><span>SIM ${fp(c.s.n)}${c.nap?' · nạp '+vnd(c.nap):''}</span><span><b>${vnd(c.sp+c.nap)}</b> <button type="button" class="btn sm" data-rm="${i}">Bỏ</button></span></div>`).join('');
+$('#b-hhw').hidden=!cv.checked;
+const {L,T,hh}=items();
+$('#b-tot').innerHTML=`${d?`<div class="ln"><span>${esc(d.m)} ${esc(d.c)} ${esc(d.col)}</span><b>${vnd(d.lp)}</b></div>`:'<p class="mut" style="margin:0 0 8px">Chưa chọn máy.</p>'}${hh?`<div class="ln"><span>Hoa hồng cộng tác viên</span><b class="neg">−${vnd(hh)}</b></div>`:''}${L.map(x=>`<div class="ln"><span>SIM ${fp(x.s.n)}${x.nap?' + nạp '+vnd(x.nap):''}</span><b>${vnd(x.sp+x.nap)}</b></div>`).join('')}${cg.checked?'<div class="ln"><span>Bộ sạc</span><b class="pos">Tặng</b></div>':''}
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px"><b style="font-size:20px">Tổng cộng</b><span class="big" style="font-size:34px;margin:0">${vnd(T)}</span></div>`;
+const tp=seg('pay')==='truoc',dep=money($('#b-d').value),ow=$('#b-owe');$('#b-dep').hidden=!tp;ow.hidden=!tp||!T;
+if(tp&&T){ow.textContent=dep>=T?'Số tiền đưa trước phải nhỏ hơn tổng cộng':`Khách đưa trước ${vnd(dep)} · còn thiếu ${vnd(T-dep)} sẽ ghi vào công nợ`;ow.className='hint '+(dep>=T?'bad':'warn')}};
+f.addEventListener('input',upd);f.addEventListener('change',upd);f.addEventListener('click',()=>setTimeout(upd,0));
+$('#b-sl').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){cart.splice(+b.dataset.rm,1);upd()}});
+$('#b-sadd').onclick=()=>{const s=simCur(),p=money(sp.value);if(!s){toast('Chưa chọn được SIM trong kho');si.focus();return}if(!p){toast('Thiếu giá SIM');sp.focus();return}
+cart.push({s,sp:p,nap:money(sr.value)});si.value='';sp.value='';sr.value='0';upd();si.focus()};
+fi.onkeydown=e=>{if(e.key==='Enter'&&cur()){e.preventDefault();nm.focus()}};
+f.onsubmit=e=>{e.preventDefault();const {d,L,T,hh}=items();if(!d){toast('Chưa có máy hợp lệ');fi.focus();return}const p=d.lp;
+if(p<100000){toast(`Giá niêm yết ${vnd(p)} chưa đúng, sửa ở Kho máy`);return}
+if(ck.checked&&si.value.trim()&&!pending()){toast('SIM đang gõ chưa hợp lệ: chọn đúng SIM hoặc xóa ô số SIM');si.focus();return}
+const truoc=seg('pay')==='truoc',dep=truoc?money($('#b-d').value):T,name=nm.value.trim();
+if(truoc&&dep>=T){toast('Số tiền đưa trước phải nhỏ hơn tổng cộng');$('#b-d').focus();return}
+if(truoc&&!name){toast('Đưa trước thì cần tên khách để ghi công nợ');nm.focus();return}
+if(cv.checked&&!name){toast('Cộng tác viên thì cần ghi tên');nm.focus();return}if(cv.checked&&!hh){toast('Thiếu tiền hoa hồng');hhIn.focus();return}
+const n=name||'Khách lẻ',cu=cuP&&n===cname(cuP)?cuP:'',dv=$('#b-due').value,due=dv?toDate(dv):D(-7),ch=cg.checked?parts.find(x=>fold(x.n)===fold('Bộ sạc')&&x.q>0):null;
+if(hh){const c=ctvOf(n);if(c)c.hh=hh;else ctv.push({id:uid('C'),n,hh})}
+d.sold={d:D(0),p,cu,nm:n,w:+seg('w'),...(ch?{g:ch.ip}:{}),...(hh?{hh}:{})};if(ch)ch.q-=1;
+/* tiền khách đưa trả cho máy trước rồi tới SIM; phần thiếu của món nào ghi công nợ món đó */
+let rem=dep,owe=0;const pay=(amt,label,ref,note)=>{const paid=Math.min(rem,amt);rem-=paid;if(paid>0)addLed('thu',paid,label+(paid<amt?' (đưa trước)':''));
+if(amt>paid){owe+=amt-paid;debt.push({id:uid('N'),k:'thu',cu,nm:n,ref,a:amt-paid,due,note:note(paid)})}};
+pay(p-hh,`Bán ${d.m} ${d.c} · ${n}${hh?` (CTV, đã trừ hoa hồng ${vnd(hh)})`:''}`,d.i,pd=>`Còn thiếu tiền ${d.m} ${d.c} (giá ${vnd(p)}${hh?` − hoa hồng ${vnd(hh)}`:''}, đã đưa ${vnd(pd)})`);
+for(const x of L){const s=x.s,t=x.sp+x.nap;Object.assign(s,{sp:x.sp,nap:x.nap,cu:n,d:D(0)});pay(t,`Bán SIM ${fp(s.n)} · ${n}`,s.id,pd=>`Còn thiếu tiền SIM ${fp(s.n)} (tổng ${vnd(t)}, đã đưa ${vnd(pd)})`)}
+toast(`Đã bán ${d.m}${L.length?` + ${L.length} SIM`:''}${ch?' + tặng sạc':''} · ${owe?`${n} còn nợ ${vnd(owe)}`:'tổng '+vnd(T)}`);go('imei-'+d.i)};
+if(pre)fi.value=pre;if(prePh){cuP=prePh;nm.value=cname(prePh)}upd();
+if(fresh)(cur()?nm:fi).focus()};
+
+/* ---------- Nhập máy ---------- */
+V.nhap=()=>`<h1>Nhập máy</h1><p class="lead">Quét IMEI trước: hệ thống báo ngay nếu IMEI sai hoặc máy từng qua shop.</p>
+<div class="two"><form class="pn form" id="f-nh" autocomplete="off">
+<label>IMEI (không bắt buộc)<input id="n-i" inputmode="numeric" placeholder="Quét hoặc gõ 15 số · để trống nếu máy không có IMEI"><span class="hint" id="n-h"></span></label>
+<div class="row"><label>Model<select id="n-m">${MODELS.map(m=>`<option>${m}</option>`).join('')}</select></label><label>Dung lượng<select id="n-c">${CAPS.map(c=>`<option${c==='64GB'?' selected':''}>${c}</option>`).join('')}</select></label></div>
+<div class="row"><label>Màu<input id="n-col" placeholder="Xanh, Tím, Titan…"></label><label>Pin (%)<input id="n-b" inputmode="numeric" placeholder="88"></label></div>
+<div class="row"><label>Giá nhập<input id="n-p" class="mny" inputmode="decimal" placeholder="550 = 550.000đ"><span class="hint"></span></label><label>Giá niêm yết<input id="n-l" class="mny" inputmode="decimal" placeholder="Tự gợi ý +15%"><span class="hint"></span></label></div>
+<button class="btn pri">Nhập kho</button></form><div class="pn" id="n-s"></div></div>`;
+B.nhap=()=>{const fi=$('#n-i'),h=$('#n-h'),side=$('#n-s');
+const recent=()=>{const r=dev.slice().sort((a,b)=>b.in-a.in).slice(0,8);return `<h2>Mới nhập gần đây</h2>${r.length?`<table><tbody>${r.map(d=>`<tr class="lnk" data-go="imei-${d.i}"><td>${esc(d.m)} ${esc(d.c)}<br><small class="mut">${fd(d.in)} · ${ddmm(d.in)}</small></td><td class="n">${vnd(d.ip)}</td></tr>`).join('')}</tbody></table>`:'<p class="mut">Chưa nhập máy nào.</p>'}`};
+const hs=(t,c)=>{h.textContent=t;h.className='hint '+c};
+fi.oninput=()=>{const v=fi.value.replace(/\D/g,''),d=dev.find(x=>x.i===v);side.innerHTML=recent();
+if(!v){hs(`Không có IMEI thì để trống, app tự tạo mã máy ${nextCode()}`,'');return}
+if(v.length<15){hs(`${v.length}/15 số`,'');return}
+if(!okImei(v)){hs('IMEI sai số kiểm tra, quét lại','bad');return}
+if(d&&!d.sold){hs('Máy này đang có trong kho','bad');side.innerHTML=`<h2>Máy đã có trong kho</h2><button class="btn" data-go="imei-${d.i}">Mở hồ sơ ${esc(d.m)}</button>`;return}
+if(d){hs(`Máy từng qua shop: bán cho ${sn(d.sold)} ngày ${dfull(d.sold.d)}`,'warn');$('#n-m').value=d.m;$('#n-c').value=d.c;$('#n-col').value=d.col;
+side.innerHTML=`<h2>Hồ sơ cũ của máy này</h2><ol class="tl">${tlRows([...(d.hist||[]).flatMap(evs),...evs(d)])}</ol><p class="note">Nhập lại sẽ nối tiếp hồ sơ này, không tạo máy mới. Giá nhập lần trước ${vnd(d.ip)}.</p>`;return}
+hs('IMEI hợp lệ, máy mới với shop','ok')};
+$('#n-p').addEventListener('input',()=>{const p=money($('#n-p').value);$('#n-l').placeholder=p?'Gợi ý '+vnd(Math.round(p*1.15/1e5)*1e5):'Tự gợi ý +15%'});
+$('#f-nh').onsubmit=e=>{e.preventDefault();let v=fi.value.replace(/\D/g,'');if(v&&!okImei(v)){toast('IMEI chưa hợp lệ. Để trống nếu máy không có IMEI');fi.focus();return}
+const ip=money($('#n-p').value);if(!ip){toast('Thiếu giá nhập');$('#n-p').focus();return}if(ip<100000){toast(`Giá nhập chỉ ${vnd(ip)}, kiểm tra lại`);$('#n-p').focus();return}
+if(!v)v=nextCode();const d=dev.find(x=>x.i===v);if(d&&!d.sold){toast('Máy đã có trong kho');return}
+const rec={m:$('#n-m').value,c:$('#n-c').value,col:$('#n-col').value.trim()||'Chưa ghi màu',bat:+$('#n-b').value||0,in:D(0),ip,lp:money($('#n-l').value)||Math.round(ip*1.15/1e5)*1e5,from:'',rep:[],sold:null};
+if(d){d.hist=(d.hist||[]).concat({in:d.in,ip:d.ip,from:d.from,rep:d.rep,sold:d.sold});Object.assign(d,rec)}else dev.push({i:v,...rec});
+addLed('chi',ip,`Nhập ${rec.m} ${rec.c}`);toast(`Đã nhập ${rec.m} vào kho`);go('imei-'+v)};
+if(pre)fi.value=pre;fi.oninput();if(fresh)fi.focus()};
+
+/* ---------- Sửa chữa ---------- */
+const nextId=()=>'S-'+(Math.max(1000,...tk.map(t=>+t.id.slice(2)||0))+1);
+const card=t=>{const nx=SK[SK.indexOf(t.s)+1],a=age(t.due);return `<article class="card${over(t)?' over':''}" draggable="true" data-id="${t.id}"><div class="t2"><span>${t.id}</span><span class="${over(t)?'neg':''}">${t.s==='tra'?'Trả '+ddmm(t.done||t.due):a>0?`Quá hẹn ${a} ngày`:a===0?'Hẹn hôm nay':'Hẹn '+fd(t.due).toLowerCase()} · ${ddmm(t.due)}</span></div><b>${esc(t.m)}</b><div>${esc(t.x)}</div><div class="ft">${t.cu?`<button class="lk" data-go="khach-${t.cu}">${esc(tn(t))}</button>`:`<span>${esc(tn(t))}</span>`}<span class="n">${t.p?vnd(t.p):'Bảo hành'}</span></div>${t.id===pk?payForm(t):nx==='tra'?`<button class="btn sm pri" style="width:100%;margin-top:10px" data-act="ppay" data-v="${t.id}">Thanh toán</button>`:nx?`<button class="btn sm" style="width:100%;margin-top:10px" data-act="mv" data-v="${t.id}">Chuyển sang: ${SS[nx]}</button>`:''}</article>`};
+const payForm=t=>`<div class="payf form" style="gap:10px;margin-top:12px;border-top:1px solid var(--ln);padding-top:12px"><label>Tiền sửa<input id="p-a" class="mny" inputmode="decimal" value="${t.p?t.p.toLocaleString('vi-VN'):'0'}"><span class="hint"></span></label>
+<div class="seg" data-g="tp"><button type="button" data-v="du" aria-pressed="true">Trả đủ</button><button type="button" data-v="truoc" aria-pressed="false">Đưa trước</button></div>
+<div id="p-dep" class="form" style="gap:10px" hidden><label>Số tiền đưa trước<input id="p-d" class="mny" inputmode="decimal" placeholder="200 = 200.000đ"><span class="hint"></span></label><label>Hẹn trả phần còn thiếu<input id="p-due" type="date" value="${ymd(D(-7))}"></label></div>
+<div class="hint warn" id="p-owe" hidden></div>
+<div class="pay"><button class="btn sm pri" data-act="pok" data-v="${t.id}">Xác nhận</button><button class="btn sm" data-act="pcancel">Hủy</button></div></div>`;
+const payTicket=id=>{const t=tk.find(x=>x.id===id);if(!t)return;const p=money($('#p-a').value),truoc=seg('tp')==='truoc',dep=truoc?money($('#p-d').value):p;
+if(truoc&&!p){toast('Nhập tiền sửa trước');$('#p-a').focus();return}if(truoc&&dep>=p){toast('Số tiền đưa trước phải nhỏ hơn tiền sửa');$('#p-d').focus();return}
+t.p=p;t.s='tra';t.done=D(0);if(dep>0)addLed('thu',dep,`Trả máy ${t.id} · ${t.m} · ${t.x}${truoc?' (đưa trước)':''}`);
+if(truoc){const dv=$('#p-due').value;debt.push({id:uid('N'),k:'thu',cu:t.cu||'',nm:tn(t),ref:t.id,a:p-dep,due:dv?toDate(dv):D(-7),note:`Còn thiếu tiền sửa ${t.id} ${t.m}: ${t.x} (giá ${vnd(p)}, đã đưa ${vnd(dep)})`})}
+pk='';toast(truoc?`${t.id}: ${tn(t)} còn nợ ${vnd(p-dep)}`:`${t.id}: đã thanh toán ${vnd(p)}`);render()};
+V.sua=()=>`<h1>Sửa chữa</h1><p class="lead">${tk.filter(t=>t.s!=='tra').length} máy đang ở quầy · <b class="neg">${tk.filter(over).length} quá hẹn</b>. Kéo thẻ sang cột khác hoặc bấm nút chuyển.</p>
+<form class="pn form" id="f-sc" autocomplete="off"><h2>Nhận máy sửa</h2>
+<div class="row"><label>Tên khách<input id="s-n" placeholder="Khách lẻ"></label><label>Máy<input id="s-m" list="mdl" placeholder="iPhone 12 Pro"></label><label>Lỗi / yêu cầu<input id="s-x" placeholder="Thay pin, màn sọc…"></label></div>
+<div class="row"><label>Linh kiện trong kho${ptSel('s-pt')}</label><label>Vốn linh kiện<input id="s-c" class="mny" inputmode="decimal" placeholder="Mua ngoài thì gõ giá, app ghi vào sổ chi"><span class="hint"></span></label></div>
+<div class="row"><label>Giá báo khách<input id="s-p" class="mny" inputmode="decimal" placeholder="0 nếu bảo hành"><span class="hint"></span></label><label>Hẹn trả<select id="s-d"><option value="0">Hôm nay</option><option value="-1" selected>Ngày mai</option><option value="-2">2 ngày</option><option value="-3">3 ngày</option><option value="-7">1 tuần</option></select></label></div>
+<div class="chips" style="align-items:center"><button class="btn pri">Tạo phiếu</button><span class="hint" id="s-w"></span></div></form>
+<datalist id="mdl">${MODELS.map(m=>`<option value="${m}">`).join('')}</datalist>
+<div class="board">${SK.map(s=>{const L=tk.filter(t=>t.s===s&&(s!=='tra'||age(t.done||t.due)<=3));return `<section class="col" data-s="${s}"><h3>${SS[s]}${s==='tra'?' (3 ngày)':''}<span class="mut">${L.length}</span></h3>${L.map(card).join('')}</section>`}).join('')}</div>`;
+const mv=(id,s)=>{const t=tk.find(x=>x.id===id);if(!t||!s||t.s===s){render();return}if(t.s==='tra'){toast('Phiếu đã thanh toán, không chuyển lại được');render();return}if(s==='tra'){pk=id;render();return}t.s=s;toast(`${t.id}: ${SS[s]}`);render()};
+B.sua=()=>{$$('.card').forEach(c=>c.ondragstart=e=>e.dataTransfer.setData('text/plain',c.dataset.id));
+const pf=$('.payf');if(pf){pf.closest('.card').draggable=false;const upd=()=>{const tp=seg('tp')==='truoc',p=money($('#p-a').value),dep=money($('#p-d').value),ow=$('#p-owe');$('#p-dep').hidden=!tp;ow.hidden=!tp||!p;if(tp&&p){ow.textContent=dep>=p?'Đưa trước phải nhỏ hơn tiền sửa':`Còn thiếu ${vnd(p-dep)} sẽ ghi vào công nợ`;ow.className='hint '+(dep>=p?'bad':'warn')}};
+pf.addEventListener('input',upd);pf.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();payTicket(pk)}else if(e.key==='Escape'){pk='';render()}};upd();pf.closest('.card').scrollIntoView({block:'nearest',inline:'nearest'});$('#p-a').focus();$('#p-a').select()}
+$$('.col').forEach(c=>{c.ondragover=e=>{e.preventDefault();c.classList.add('hov')};c.ondragleave=()=>c.classList.remove('hov');c.ondrop=e=>{e.preventDefault();mv(e.dataTransfer.getData('text/plain'),c.dataset.s)}});
+let imei='',cuP='';
+if(pre){const d=dev.find(x=>x.i===pre);if(d){imei=d.i;$('#s-m').value=d.m;if(d.sold){cuP=d.sold.cu;$('#s-n').value=sn(d.sold);const e=wEnd(d.sold),w=$('#s-w');if(d.sold.w&&e>D(0)){$('#s-x').value='Bảo hành: ';$('#s-p').value='0';w.textContent=`Còn bảo hành đến ${dfull(e)}`;w.className='hint ok'}else{w.textContent='Máy đã hết bảo hành';w.className='hint warn'}}}}
+if(prePh){cuP=prePh;$('#s-n').value=cname(prePh)}
+$('#f-sc').onsubmit=e=>{e.preventDefault();const m=$('#s-m').value.trim(),x=$('#s-x').value.trim(),n=$('#s-n').value.trim()||'Khách lẻ';if(!m||!x){toast('Thiếu tên máy hoặc lỗi');return}
+const id=nextId(),pt=parts.find(p=>p.id===$('#s-pt').value),c=money($('#s-c').value);
+tk.push({id,cu:cuP&&n===cname(cuP)?cuP:'',nm:n,m,i:imei,x,s:'nhan',due:D(+$('#s-d').value),rc:D(0),p:money($('#s-p').value),c,done:null,...(pt?{pt:pt.id,pn:pt.n}:{})});
+/* lấy từ kho: trừ kho (tiền đã ghi lúc nhập) · mua ngoài: ghi chi để két khớp, không trừ thêm vào lãi */
+if(pt)pt.q-=1;else if(c>0)addLed('chi',c,`Linh kiện ${id} · ${m} · ${x}`).x=0;
+toast(`Đã tạo phiếu ${id}${pt?` · kho ${pt.n} còn ${pt.q}`:c>0?` · đã ghi chi linh kiện ${vnd(c)}`:''}`);render()};
+ptPick('#s-pt','#s-c','#s-x');
+if(fresh)$(imei?'#s-x':'#s-n').focus()};
+
+/* ---------- Kho máy ---------- */
+V.kho=()=>{const all=dev.filter(d=>!d.sold).sort((a,b)=>a.in-b.in),old=all.filter(d=>age(d.in)>30),nw=all.filter(d=>age(d.in)<=7),L=kf==='old'?old:kf==='new'?nw:all;
+return `<h1>Kho máy</h1><p class="lead">${all.length} máy · vốn ${vnd(sum(all,cost))} · <b>${old.length} máy tồn quá 30 ngày</b></p>
+<div class="chips" style="margin-bottom:12px">${[['all','Tất cả',all],['old','Tồn quá 30 ngày',old],['new','Mới nhập 7 ngày',nw]].map(([k,t,a])=>`<button class="chip" data-act="kf" data-v="${k}" aria-pressed="${kf===k}">${t} (${a.length})</button>`).join('')}</div>
+<div class="pn" style="overflow-x:auto"><table><thead><tr><th>Máy</th><th>IMEI</th><th class="n">Pin</th><th class="n">Ngày nhập</th><th class="n">Tồn</th><th class="n">Giá vốn</th><th class="n">Niêm yết</th><th class="n">Lãi dự kiến</th><th></th></tr></thead><tbody>${L.map(d=>d.i===ke?
+`<tr class="ed"><td><div class="ek"><select id="k-m" aria-label="Model">${[...new Set([...MODELS,d.m])].map(m=>`<option${m===d.m?' selected':''}>${esc(m)}</option>`).join('')}</select><select id="k-c" aria-label="Dung lượng">${[...new Set([...CAPS,d.c])].map(c=>`<option${c===d.c?' selected':''}>${esc(c)}</option>`).join('')}</select><input id="k-col" value="${esc(d.col)}" placeholder="Màu" aria-label="Màu"></div></td>
+<td><input id="k-i" value="${/^PT\d+$/.test(d.i)?'':d.i}" placeholder="Không có IMEI" style="min-width:170px" aria-label="IMEI"></td><td><input id="k-b" value="${d.bat||''}" inputmode="numeric" style="min-width:56px;width:64px" aria-label="Pin"></td><td><input id="k-in" type="date" value="${ymd(d.in)}" aria-label="Ngày nhập"></td><td></td>
+<td><input id="k-ip" class="mny" value="${d.ip.toLocaleString('vi-VN')}" aria-label="Giá nhập"><small class="mut">giá nhập${(d.rep||[]).length?' (chưa gồm sửa)':''}</small></td><td><input id="k-lp" class="mny" value="${d.lp.toLocaleString('vi-VN')}" aria-label="Niêm yết"></td><td></td>
+<td><div class="pay"><button class="btn sm pri" data-act="ksave">Lưu</button><button class="btn sm" data-act="kcancel">Hủy</button><button class="btn sm" data-act="kdel">Xóa</button></div></td></tr>`
+:`<tr class="lnk" data-go="imei-${d.i}"><td><b>${esc(d.m)} ${esc(d.c)}</b> <span class="mut">${esc(d.col)}</span></td><td class="mut">${d.i}</td><td class="n">${d.bat?d.bat+'%':''}</td><td class="n">${dfull(d.in)}</td><td class="n"><span class="tag ${age(d.in)>30?'warn':''}">${age(d.in)} ngày</span></td><td class="n">${vnd(cost(d))}</td><td class="n">${vnd(d.lp)}</td><td class="n pos">${vnd(d.lp-cost(d))}</td><td><button class="btn sm" data-act="kedit" data-v="${d.i}">Sửa</button></td></tr>`).join('')||'<tr><td colspan="9" class="mut">Không có máy.</td></tr>'}</tbody></table></div>`};
+
+/* ---------- Kho SIM ---------- */
+V.sim=()=>{const con=sims.filter(s=>!s.sp),ban=sims.filter(s=>s.sp),L=(sf==='con'?con:sf==='ban'?ban:sims).slice().sort((a,b)=>(b.d||b.in)-(a.d||a.in));
+return `<h1>Kho SIM</h1><p class="lead">${con.length} còn hàng · ${ban.length} đã bán · tổng thu ${vnd(sum(ban,s=>s.sp+s.nap))} · vốn nạp ${vnd(sum(ban,s=>s.nap))} · <b class="pos">lợi nhuận ${vnd(sum(ban,s=>s.sp-s.ip))}</b></p>
+<div class="two"><form class="pn form" id="f-sn" autocomplete="off"><h2>Nhập SIM</h2>
+<label>Số SIM<input id="sn-n" inputmode="numeric" placeholder="0878 176 367"><span class="hint" id="sn-h"></span></label>
+<div><div class="lbl">Nhà mạng (tự nhận theo đầu số)</div><div class="seg" data-g="nw">${NW.map((n,i)=>`<button type="button" data-v="${n}" aria-pressed="${i===3}">${n}</button>`).join('')}</div></div>
+<label>Giá nhập<input id="sn-p" class="mny" data-k="1" inputmode="numeric" placeholder="80 = 80.000đ"><span class="hint"></span></label>
+<button class="btn pri">Nhập SIM</button></form>
+<form class="pn form" id="f-sb" autocomplete="off"><h2>Bán SIM</h2>
+<div class="row"><label>Số SIM<input id="sb-n" inputmode="numeric" list="simls" placeholder="Gõ vài số cuối"><span class="hint" id="sb-h"></span></label><label>Khách hàng<input id="sb-c" placeholder="Khách lẻ"></label></div>
+<div class="row"><label>Giá bán<input id="sb-p" class="mny" data-k="1" inputmode="numeric" placeholder="100 = 100.000đ"><span class="hint"></span></label><label>Nạp vào SIM<input id="sb-r" class="mny" data-k="1" inputmode="numeric" placeholder="0"><span class="hint"></span></label></div>
+<div><div class="lbl">Thanh toán</div><div class="seg" data-g="spay"><button type="button" data-v="du" aria-pressed="true">Trả đủ</button><button type="button" data-v="truoc" aria-pressed="false">Đưa trước</button></div></div>
+<div class="row" id="sb-dep" hidden><label>Số tiền đưa trước<input id="sb-d" class="mny" inputmode="numeric" placeholder="50 = 50.000đ"><span class="hint"></span></label><label>Hẹn trả phần còn thiếu<input id="sb-due" type="date" value="${ymd(D(-7))}"></label></div>
+<div class="hint warn" id="sb-owe" hidden></div>
+<div><div class="ln"><span>Khách trả (giá bán + nạp)</span><b id="sb-t">0đ</b></div><div class="ln"><span>Lãi (giá bán − giá nhập)</span><b id="sb-l" class="pos">0đ</b></div></div>
+<button class="btn pri">Bán SIM</button></form></div>
+<datalist id="simls">${con.map(s=>`<option value="${s.n}">${s.nw} · vốn ${vnd(s.ip)}</option>`).join('')}</datalist>
+<div class="chips" style="margin:16px 0 12px">${[['all','Tất cả',sims],['con','Còn hàng',con],['ban','Đã bán',ban]].map(([k,t,a])=>`<button class="chip" data-act="sf" data-v="${k}" aria-pressed="${sf===k}">${t} (${a.length})</button>`).join('')}</div>
+<div class="pn"><table><thead><tr><th>Số SIM</th><th>Nhà mạng</th><th class="n">Giá nhập</th><th class="n">Giá bán</th><th class="n">Nạp</th><th class="n">Tổng thu</th><th class="n">Lãi</th><th>Khách</th><th>Ngày</th><th></th></tr></thead><tbody>${L.map(s=>{const i=sims.indexOf(s);
+if(i===se)return `<tr class="ed"><td><input id="e-n" inputmode="numeric" value="${s.n}" aria-label="Số SIM"></td><td><select id="e-w" aria-label="Nhà mạng">${NW.map(n=>`<option${n===s.nw?' selected':''}>${n}</option>`).join('')}</select></td><td><input id="e-ip" class="mny" data-k="1" inputmode="numeric" value="${s.ip/1000}" aria-label="Giá nhập (nghìn)"></td><td><input id="e-sp" class="mny" data-k="1" inputmode="numeric" value="${s.sp?s.sp/1000:''}" placeholder="Trống = còn hàng" aria-label="Giá bán (nghìn)"></td><td><input id="e-nap" class="mny" data-k="1" inputmode="numeric" value="${s.sp?s.nap/1000:''}" placeholder="0" aria-label="Nạp (nghìn)"></td><td colspan="2">${s.sp?`<label style="font-size:13px;gap:2px">Còn nợ<input id="e-ow" class="mny" inputmode="numeric" value="${(simDebt(s)||{}).a>0?simDebt(s).a/1000:''}" placeholder="0 = trả đủ" aria-label="Còn nợ (nghìn)"></label>`:'<input id="e-ow" type="hidden" value="">'}<small class="mut">Đơn vị: nghìn</small></td><td><input id="e-cu" value="${esc(s.cu)}" placeholder="Khách lẻ" aria-label="Khách"></td><td style="white-space:nowrap">${dfull(s.d||s.in)}</td><td><div class="pay"><button class="btn sm pri" data-act="ssave" data-v="${i}">Lưu</button><button class="btn sm" data-act="scancel">Hủy</button></div></td></tr>`;
+return `<tr><td><b>${fp(s.n)}</b></td><td>${s.nw}</td><td class="n">${vnd(s.ip)}</td><td class="n">${s.sp?vnd(s.sp):'—'}</td><td class="n">${s.sp?vnd(s.nap):'—'}</td><td class="n">${s.sp?vnd(s.sp+s.nap):'—'}</td><td class="n ${s.sp?'pos':''}">${s.sp?vnd(s.sp-s.ip):'—'}</td><td>${s.sp?esc(s.cu)+((simDebt(s)||{}).a>0?` <span class="tag bad">nợ ${vnd(simDebt(s).a)}</span>`:''):'<span class="tag ok">Còn hàng</span>'}</td><td style="white-space:nowrap">${dfull(s.d||s.in)}<br><small class="mut">${s.sp?'bán':'nhập'}</small></td><td><div class="pay">${s.sp?'':`<button class="btn sm" data-act="sbuy" data-v="${s.n}">Bán</button>`}<button class="btn sm" data-act="sedit" data-v="${i}">Sửa</button><button class="btn sm" data-act="sdel" data-v="${i}">Xóa</button></div></td></tr>`}).join('')||'<tr><td colspan="10" class="mut">Chưa có SIM.</td></tr>'}</tbody></table></div>`};
+B.sim=()=>{const sn=$('#sn-n'),sb=$('#sb-n'),sp=$('#sb-p'),sr=$('#sb-r');
+sn.oninput=()=>{const n=sn.value.replace(/\D/g,''),h=$('#sn-h'),w=pref(n),dup=sims.some(s=>s.n===n);if(w)$$('.seg[data-g=nw] button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===w));
+h.className='hint'+(dup?' bad':'');h.textContent=dup?'Số này đã có trong kho':n.length>=10?(w?'Nhận diện: '+w:'Không rõ nhà mạng, chọn tay'):''};
+const cur=()=>{const d=sb.value.replace(/\D/g,''),con=sims.filter(s=>!s.sp),ex=con.find(s=>s.n===d);if(ex)return ex;const m=d.length>=3?con.filter(s=>s.n.endsWith(d)):[];return m.length===1?m[0]:null};
+const upd=()=>{const s=cur(),h=$('#sb-h'),d=sb.value.replace(/\D/g,''),p=money(sp.value,1),r=money(sr.value,1);
+if(s){h.textContent=`${fp(s.n)} · ${s.nw} · vốn ${vnd(s.ip)}`;h.className='hint ok'}else{const m=d.length>=3?sims.filter(x=>!x.sp&&x.n.endsWith(d)).length:0;h.textContent=!d?'':m>1?`${m} SIM khớp, gõ thêm số`:'Không có trong kho';h.className='hint'+(d&&m<2?' bad':'')}
+$('#sb-t').textContent=vnd(p+r);const l=s&&p?p-s.ip:0;$('#sb-l').textContent=vnd(l);$('#sb-l').className=l<0?'neg':'pos';
+const tp=seg('spay')==='truoc',T=p+r,dep=money($('#sb-d').value),ow=$('#sb-owe');$('#sb-dep').hidden=!tp;ow.hidden=!tp||!T;if(tp&&T){ow.textContent=dep>=T?'Số tiền đưa trước phải nhỏ hơn số khách phải trả':`Khách đưa trước ${vnd(dep)} · còn thiếu ${vnd(T-dep)} sẽ ghi vào công nợ`;ow.className='hint '+(dep>=T?'bad':'warn')}};
+sb.addEventListener('input',()=>{const s=cur();if(s&&!sp.value){const last=sims.filter(x=>x.sp&&x.nw===s.nw).sort((a,b)=>b.d-a.d)[0];if(last){sp.value=String(last.sp/1000);sp.dispatchEvent(new Event('input',{bubbles:true}))}}upd()});
+$('#f-sb').addEventListener('input',upd);
+$('#f-sn').onsubmit=e=>{e.preventDefault();const n=sn.value.replace(/\D/g,''),ip=money($('#sn-p').value,1);if(!/^0\d{9,10}$/.test(n)){toast('Số SIM chưa đúng');sn.focus();return}if(sims.some(s=>s.n===n)){toast('Số này đã có trong kho');return}if(!ip){toast('Thiếu giá nhập');$('#sn-p').focus();return}
+sims.push({id:uid('M'),nw:seg('nw'),n,ip,sp:null,nap:0,cu:'',d:null,in:D(0)});addLed('chi',ip,`Nhập SIM ${fp(n)}`);toast(`Đã nhập SIM ${fp(n)}`);render();$('#sn-n').focus()};
+$('#f-sb').onsubmit=e=>{e.preventDefault();const s=cur();if(!s){toast('Không thấy SIM trong kho');sb.focus();return}const p=money(sp.value,1);if(!p){toast('Thiếu giá bán');sp.focus();return}
+const nap=money(sr.value),T=p+nap,truoc=seg('spay')==='truoc',dep=truoc?money($('#sb-d').value):T,name=$('#sb-c').value.trim();
+if(truoc&&dep>=T){toast('Số tiền đưa trước phải nhỏ hơn số khách phải trả');$('#sb-d').focus();return}
+if(truoc&&!name){toast('Đưa trước thì cần tên khách để ghi công nợ');$('#sb-c').focus();return}
+s.sp=p;s.nap=nap;s.cu=name||'Khách lẻ';s.d=D(0);if(dep>0)addLed('thu',dep,`Bán SIM ${fp(s.n)} · ${s.cu}${truoc?' (đưa trước)':''}`);
+if(truoc){const dv=$('#sb-due').value;debt.push({id:uid('N'),k:'thu',cu:'',nm:s.cu,ref:s.id,a:T-dep,due:dv?toDate(dv):D(-7),note:`Còn thiếu tiền SIM ${fp(s.n)} (tổng ${vnd(T)}, đã đưa ${vnd(dep)})`})}
+toast(truoc?`Đã bán SIM ${fp(s.n)} · ${s.cu} còn nợ ${vnd(T-dep)}`:`Đã bán SIM ${fp(s.n)} · lãi ${vnd(p-s.ip)}`);render()};
+const er=$('tr.ed');if(er){er.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();act('ssave',String(se))}else if(e.key==='Escape'){se=-1;render()}};$('#e-sp').focus();$('#e-sp').select()}
+if(pre){sb.value=pre;sb.dispatchEvent(new Event('input',{bubbles:true}));if(fresh)sp.focus()}else{upd();if(fresh&&!er)sn.focus()}};
+
+/* ---------- Công nợ ---------- */
+V['cong-no']=()=>{const L=debt.filter(x=>x.a>0||x.id===de).sort((a,b)=>a.due-b.due),kn=sum(L.filter(x=>x.k==='thu'),x=>x.a),mn=sum(L.filter(x=>x.k==='tra'),x=>x.a);
+return `<h1>Công nợ</h1><p class="lead">Khách nợ shop <b>${vnd(kn)}</b> · Shop nợ người khác <b>${vnd(mn)}</b></p>
+<div class="pn" style="overflow-x:auto"><table><thead><tr><th>Ai</th><th>Nội dung</th><th>Hạn</th><th class="n">Còn nợ</th><th>Thu / trả</th></tr></thead><tbody>${L.map(x=>{const i=debt.indexOf(x);
+if(x.id===de)return `<tr class="ed"><td><input id="e-dn" value="${esc(dn(x))}" aria-label="Tên"><br><span class="tag ${x.k==='thu'?'':'ac'}">${x.k==='thu'?'Khách nợ':'Shop nợ'}</span></td><td><input id="e-dx" value="${esc(x.note)}" style="min-width:220px" aria-label="Nội dung"></td><td><input id="e-dd" type="date" value="${ymd(x.due)}" aria-label="Hạn"></td><td><input id="e-da" class="mny" value="${x.a.toLocaleString('vi-VN')}" aria-label="Còn nợ"></td><td><div class="pay"><button class="btn sm pri" data-act="dsave">Lưu</button><button class="btn sm" data-act="dcancel">Hủy</button><button class="btn sm" data-act="ddel">Xóa</button></div></td></tr>`;
+return `<tr><td>${x.cu?`<button class="lk" data-go="khach-${x.cu}">${esc(dn(x))}</button>`:`<b>${esc(dn(x))}</b>`}<br><span class="tag ${x.k==='thu'?'':'ac'}">${x.k==='thu'?'Khách nợ':'Shop nợ'}</span></td><td>${esc(x.note)}</td><td style="white-space:nowrap"><b>${dfull(x.due)}</b><br><small class="${age(x.due)>0?'neg':'mut'}">${dueTxt(x.due)}</small></td><td class="n"><b>${vnd(x.a)}</b></td><td><div class="pay"><input class="mny" id="d-${i}" value="${x.a.toLocaleString('vi-VN')}" inputmode="decimal" aria-label="Số tiền"><button class="btn sm" data-act="thu" data-v="${i}">${x.k==='thu'?'Thu':'Trả'}</button><button class="btn sm" data-act="dedit" data-v="${x.id}">Sửa</button></div></td></tr>`}).join('')||'<tr><td colspan="5" class="mut">Không còn công nợ.</td></tr>'}</tbody></table></div>`};
+const edKeys=(save,cancel,first)=>{const er=$('tr.ed');if(!er)return;er.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();act(save)}else if(e.key==='Escape'){act(cancel)}};const f=$(first);if(f){f.focus();f.select&&f.select()}};
+B['cong-no']=()=>edKeys('dsave','dcancel','#e-da');
+B.kho=()=>edKeys('ksave','kcancel','#k-lp');
+/* Công nợ gắn với 1 SIM đã bán (đơn cũ chưa có ref thì nhận theo số SIM trong nội dung) */
+const simDebt=s=>debt.find(x=>x.ref===s.id)||debt.find(x=>!x.ref&&x.k==='thu'&&String(x.note).includes('SIM '+fp(s.n)));
+const fixSimDebt=(s,ow)=>{const L=simDebt(s),old=L&&L.a>0?L.a:0;if(L){L.ref=s.id;L.nm=s.cu||L.nm}if(ow===old)return;
+if(L)L.a=ow;else debt.push({id:uid('N'),k:'thu',cu:'',nm:s.cu,ref:s.id,a:ow,due:D(-7),note:`Còn thiếu tiền SIM ${fp(s.n)} (tổng ${vnd(s.sp+s.nap)})`});
+simCash(fp(s.n),ow-old,s.cu,ow)};
+/* Sửa thẳng dòng thu "Bán SIM" gốc thay vì thêm dòng điều chỉnh: d>0 = thêm nợ (bớt tiền đã nhận), d<0 = khách đưa thêm */
+const simCash=(num,d,cu,ow)=>{const E=led.filter(l=>l.k==='thu'&&(l.n||'').startsWith('Bán SIM '+num)).pop();
+let r=d;if(E){const m=d>0?Math.min(E.a,d):d;E.a-=m;r=d-m;E.n=`Bán SIM ${num} · ${cu||E.n.split(' · ')[1]||''}`.replace(/ · $/,'')+(ow>0?` (còn nợ ${vnd(ow)})`:'')}
+else if(d<0){addLed('thu',-d,`Bán SIM ${num} · ${cu}`+(ow>0?` (còn nợ ${vnd(ow)})`:''));r=0}
+if(r>0)addLed('chi',r,`Điều chỉnh SIM ${num} · ${cu}: chuyển ${vnd(r)} sang công nợ`)};
+/* Dữ liệu cũ: gộp các dòng "Điều chỉnh SIM" vào dòng bán SIM gốc */
+const mergeSimAdj=()=>{for(const a of led.filter(l=>/^Điều chỉnh SIM /.test(l.n||''))){const m=/^Điều chỉnh SIM (.+?) · /.exec(a.n);if(!m)continue;
+const E=led.filter(l=>l.k==='thu'&&(l.n||'').startsWith('Bán SIM '+m[1])).pop();if(!E)continue;
+if(a.k==='chi'){if(E.a<a.a)continue;E.a-=a.a}else E.a+=a.a;
+const s=sims.find(x=>fp(x.n)===m[1]),L=s&&simDebt(s),ow=L?L.a:0;E.n=E.n.replace(/ \((còn nợ|đưa trước)[^)]*\)$/,'')+(ow>0?` (còn nợ ${vnd(ow)})`:'');led.splice(led.indexOf(a),1)}};
+const armed=el=>{if(el.dataset.ok)return true;el.dataset.ok=1;const t=el.textContent;el.textContent='Chắc chắn xóa?';el.classList.add('pri');setTimeout(()=>{if(el.isConnected){delete el.dataset.ok;el.textContent=t;el.classList.remove('pri')}},3000);return false};
+const saveDebt=()=>{const x=debt.find(y=>y.id===de);if(!x)return;const n=$('#e-dn').value.trim(),av=$('#e-da').value.trim(),a=money(av),dv=$('#e-dd').value;
+if(!n){toast('Thiếu tên');$('#e-dn').focus();return}if(!a&&av.replace(/\D/g,'')!=='0'){toast('Thiếu số tiền còn nợ');$('#e-da').focus();return}
+if(x.cu&&n!==cname(x.cu))x.cu='';Object.assign(x,{nm:n,note:$('#e-dx').value.trim()||'Không ghi chú',due:dv?toDate(dv):x.due,a});de='';toast(a?'Đã lưu công nợ':'Đã lưu · khoản nợ về 0 nên được ẩn');render()};
+const saveDev=()=>{const d=dev.find(x=>x.i===ke);if(!d)return;let ni=$('#k-i').value.trim().toUpperCase().replace(/\s/g,'');
+if(!ni)ni=/^PT\d+$/.test(d.i)?d.i:nextCode();else if(!/^PT\d+$/.test(ni)){ni=ni.replace(/\D/g,'');if(!okImei(ni)){toast('IMEI chưa hợp lệ. Để trống nếu máy không có IMEI');$('#k-i').focus();return}}
+if(ni!==d.i&&dev.some(x=>x.i===ni)){toast('IMEI / mã này đã có ở máy khác');$('#k-i').focus();return}
+const ip=money($('#k-ip').value),lp=money($('#k-lp').value),dv=$('#k-in').value;if(ip<100000){toast(`Giá nhập ${vnd(ip)}, kiểm tra lại`);$('#k-ip').focus();return}
+if(ni!==d.i){tk.forEach(t=>{if(t.i===d.i)t.i=ni});d.i=ni}
+Object.assign(d,{m:$('#k-m').value,c:$('#k-c').value,col:$('#k-col').value.trim()||'Chưa ghi màu',bat:+$('#k-b').value.replace(/\D/g,'')||0,in:dv?toDate(dv):d.in,ip,lp:lp||d.lp});ke='';toast('Đã lưu thông tin máy');render()};
+
+/* ---------- Đã bán: máy + phiếu sửa đã thanh toán + SIM ---------- */
+/* Công nợ gắn với từng món (ref = IMEI / mã phiếu / id SIM); đơn cũ chưa có ref thì nhận theo nội dung + tên khách */
+const linkDebts=()=>{for(const x of debt){if(x.ref||x.k!=='thu')continue;const note=x.note||'';let m=/sửa (S-\d+)/.exec(note);
+if(m&&tk.some(t=>t.id===m[1])){x.ref=m[1];continue}
+m=/^Còn thiếu tiền SIM (.+?) \(/.exec(note);if(m){const s=sims.find(s=>fp(s.n)===m[1]);if(s){x.ref=s.id;continue}}
+m=/^Còn thiếu tiền (.+?) \(giá/.exec(note);if(m){const d=dev.find(d=>d.sold&&`${d.m} ${d.c}`===m[1]&&d.sold.nm===x.nm&&!debt.some(y=>y!==x&&y.ref===d.i));if(d)x.ref=d.i}}};
+const oweOf=k=>sum(debt.filter(x=>x.k==='thu'&&x.ref===k&&x.a>0),x=>x.a);
+const TY={may:'Máy',sua:'Sửa',sim:'SIM',pk:'Phụ kiện'};
+const sales=()=>[...dev.flatMap(d=>cycles(d).filter(c=>c.sold).map(c=>({t:'may',d:c.sold.d,n:`${d.m} ${d.c}`,s:`${d.col||''} · ${/^PT\d+$/.test(d.i)?d.i:'…'+d.i.slice(-6)}`,cu:sn(c.sold),p:c.sold.p,h:c.sold.hh||0,v:cost(c),own:c===d?oweOf(d.i):0,go:'imei-'+d.i}))),
+...tk.filter(t=>t.s==='tra').map(t=>({t:'sua',d:t.done||t.rc,n:`${t.id} · ${t.m}`,s:t.x,cu:tn(t),p:t.p||0,v:t.c||0,own:oweOf(t.id)})),
+...sims.filter(s=>s.sp).map(s=>({t:'sim',d:s.d||s.in,n:'SIM '+fp(s.n),s:s.nw+(s.nap?' · nạp '+vnd(s.nap):''),cu:s.cu||'Khách lẻ',p:s.sp+(s.nap||0),v:s.ip+(s.nap||0),own:oweOf(s.id)})),
+...out.filter(o=>o.sp).map(o=>({t:'pk',d:o.dt,n:`${o.q} × ${o.n}`,s:'Bán lẻ',cu:o.cu||'Khách lẻ',p:o.sp,v:o.a,own:0}))].reverse().sort((a,b)=>b.d-a.d);
+const salesF=()=>{const f=bfrom?toDate(bfrom):null,t=bto?toDate(bto):null;return sales().filter(x=>(!f||x.d>=f)&&(!t||x.d<=t))};
+/* Chi phí chung trong khoảng ngày đang lọc: chi khác − thu khác + linh kiện/sạc xuất kho không bán */
+const chung=()=>{const f=bfrom?toDate(bfrom):null,t=bto?toDate(bto):null,r=d=>(!f||d>=f)&&(!t||d<=t),K=led.filter(l=>isKhac(l)&&r(l.dt));
+const chi=sum(K.filter(l=>l.k==='chi'),l=>l.a)+sum(out.filter(o=>!o.sp&&r(o.dt)),o=>o.a),thu=sum(K.filter(l=>l.k==='thu'),l=>l.a);return {chi,thu,net:chi-thu}};
+const payTag=x=>x.own>0?`<span class="tag warn">Còn nợ ${vnd(x.own)}</span>`:x.p?'<span class="tag ok">Đã thu đủ</span>':'<span class="tag">Bảo hành</span>';
+V['da-ban']=()=>{const A=salesF(),L=A.filter(x=>(bf==='all'||x.t===bf)&&(!bo||x.own>0)),rev=sum(L,x=>x.p),lai=sum(L,x=>x.p-x.v),no=sum(L,x=>x.own),hhs=sum(L,x=>x.h||0);
+return `<h1>Đã bán</h1><p class="lead">Máy, phiếu sửa đã thanh toán và SIM trong một danh sách. Bấm vào dòng máy để mở hồ sơ.</p>
+<div class="figs"><div class="pn fg"><span>Doanh thu</span><b>${vnd(rev)}</b><small>${L.length} món</small></div><div class="pn fg"><span>Lãi gộp</span><b class="${lai<0?'neg':'pos'}">${vnd(lai)}</b><small>Giá bán − vốn · chưa trừ chi phí chung</small></div>${(()=>{const all=bf==='all'&&!bo,C=chung(),ln=lai-C.net;return all?`<div class="pn fg" style="border-color:var(--ok)"><span>Lợi nhuận thật</span><b class="${ln<0?'neg':'pos'}">${vnd(ln)}</b><small>Lãi gộp − chi phí chung ${vnd(C.chi)}${C.thu?` + thu khác ${vnd(C.thu)}`:''} · mỗi người ${vnd(ln/2)}</small></div>`:`<div class="pn fg"><span>Lợi nhuận thật</span><b class="mut">—</b><small>Chọn "Tất cả" để xem (chi phí chung tính cho cả shop)</small></div>`})()}<div class="pn fg"><span>Đã thu</span><b>${vnd(rev-hhs-no)}</b><small>Tiền đã cầm${hhs?` · đã trừ hoa hồng CTV ${vnd(hhs)}`:''}</small></div><div class="pn fg"><span>Còn nợ</span><b class="${no?'neg':''}">${vnd(no)}</b><small>${L.filter(x=>x.own>0).length} món chưa trả đủ</small></div></div>
+<div class="chips" style="margin-bottom:12px;align-items:center">${[['all','Tất cả'],['may','Máy'],['sua','Sửa chữa'],['sim','SIM'],['pk','Phụ kiện']].map(([k,t])=>`<button class="chip" data-act="dbf" data-v="${k}" aria-pressed="${bf===k}">${t} (${(k==='all'?A:A.filter(x=>x.t===k)).length})</button>`).join('')}
+<button class="chip" data-act="dbo" aria-pressed="${bo}">Chỉ món còn nợ</button>
+<span class="mut">Từ</span><input type="date" id="bf1" value="${bfrom}" style="width:auto;height:36px"><span class="mut">đến</span><input type="date" id="bf2" value="${bto}" style="width:auto;height:36px">${bfrom||bto?'<button class="btn sm" data-act="dclr">Bỏ lọc ngày</button>':''}
+<span style="margin-left:auto"></span>${L.length?'<button class="btn sm" data-act="dcopy">Sao chép</button><button class="btn sm" data-act="dtxt">Lưu file .txt</button>':''}</div>
+<div class="pn" style="overflow-x:auto"><table><thead><tr><th>Ngày</th><th>Loại</th><th>Hàng</th><th>Khách</th><th class="n">Giá bán</th><th class="n">Vốn</th><th class="n">Lãi</th><th>Thanh toán</th></tr></thead><tbody>${L.map(x=>`<tr${x.go?` class="lnk" data-go="${x.go}"`:''}><td style="white-space:nowrap">${dfull(x.d)}</td><td><span class="tag ${x.t==='may'?'ac':''}">${TY[x.t]}</span></td><td><b>${esc(x.n)}</b><br><small class="mut">${esc(x.s)}</small></td><td>${esc(x.cu)}</td><td class="n">${vnd(x.p)}</td><td class="n mut">${vnd(x.v)}</td><td class="n ${x.p-x.v<0?'neg':'pos'}">${vnd(x.p-x.v)}</td><td>${payTag(x)}</td></tr>`).join('')||'<tr><td colspan="8" class="mut">Chưa có món nào.</td></tr>'}</tbody></table></div>`};
+B['da-ban']=()=>{$('#bf1').onchange=e=>{bfrom=e.target.value;render()};$('#bf2').onchange=e=>{bto=e.target.value;render()}};
+const salesText=()=>{const L=salesF().filter(x=>(bf==='all'||x.t===bf)&&(!bo||x.own>0)),rev=sum(L,x=>x.p),no=sum(L,x=>x.own),hhs=sum(L,x=>x.h||0);
+return `DANH SÁCH ĐÃ BÁN${bfrom||bto?` (${bfrom?dfull(toDate(bfrom)):'đầu'} – ${bto?dfull(toDate(bto)):'nay'})`:''}\n\n`+L.map(x=>`${dfull(x.d)}\t${TY[x.t]}\t${x.n} · ${x.s}\t${x.cu}\t${vnd(x.p)}\tlãi ${vnd(x.p-x.v)}\t${x.own>0?'còn nợ '+vnd(x.own):x.p?'đã thu đủ':'bảo hành'}`).join('\n')
++`\n\nDoanh thu: ${vnd(rev)} (${L.length} món)\nLãi gộp (chưa trừ chi phí chung): ${vnd(sum(L,x=>x.p-x.v))}`+(bf==='all'&&!bo?(()=>{const C=chung(),ln=sum(L,x=>x.p-x.v)-C.net;return `\nChi phí chung: ${vnd(C.chi)}${C.thu?` · thu khác ${vnd(C.thu)}`:''}\nLỢI NHUẬN THẬT: ${vnd(ln)} · mỗi người ${vnd(ln/2)}`})():'')+`\nĐã thu: ${vnd(rev-hhs-no)}\nCòn nợ: ${vnd(no)}\n`};
+
+/* ---------- Kho linh kiện ---------- */
+V['linh-kien']=()=>{const L=parts.slice().sort((a,b)=>(b.q>0)-(a.q>0)||a.n.localeCompare(b.n,'vi')),names=[...new Set([...parts.map(p=>p.n),...MODELS.flatMap(m=>['Pin '+m,'Màn '+m])])];
+return `<h1>Kho linh kiện</h1><p class="lead">${sum(L,p=>p.q)} linh kiện · vốn ${vnd(sum(L,p=>p.q*p.ip))} · dùng khi tạo phiếu sửa hoặc sửa máy trong kho, kho tự trừ.</p>
+<div class="two"><div class="pn" style="overflow-x:auto"><table><thead><tr><th>Linh kiện</th><th class="n">Còn</th><th class="n">Giá vốn / cái</th><th class="n">Tổng vốn</th><th></th></tr></thead><tbody>${L.map(p=>p.id===pe?
+`<tr class="ed"><td><input id="e-pn" value="${esc(p.n)}" style="min-width:180px" aria-label="Tên linh kiện"></td><td><input id="e-pq" value="${p.q}" inputmode="numeric" style="min-width:56px;width:64px" aria-label="Số lượng"></td><td><input id="e-pp" class="mny" value="${p.ip.toLocaleString('vi-VN')}" aria-label="Giá vốn"></td><td></td><td><div class="pay"><button class="btn sm pri" data-act="lksave">Lưu</button><button class="btn sm" data-act="lkcancel">Hủy</button><button class="btn sm" data-act="lkdel">Xóa</button></div></td></tr>`
+:p.id===ps?`<tr class="ed"><td><b>Bán ${esc(p.n)}</b><br><input id="e-sc" placeholder="Tên khách (để trống = Khách lẻ)" style="min-width:200px;margin-top:6px" aria-label="Tên khách"></td><td><input id="e-sq" value="1" inputmode="numeric" style="min-width:56px;width:64px" aria-label="Số lượng bán"></td><td><input id="e-sp2" class="mny" value="${lastRetail(p)?(lastRetail(p)/1000):''}" placeholder="Giá bán / cái" inputmode="decimal" aria-label="Giá bán mỗi cái"><small class="mut" id="e-st"></small></td><td></td><td><div class="pay"><button class="btn sm pri" data-act="lkbok">Bán</button><button class="btn sm" data-act="lkbcancel">Hủy</button></div></td></tr>`
+:`<tr><td><b>${esc(p.n)}</b></td><td class="n">${p.q>0?p.q:'<span class="tag warn">Hết</span>'}</td><td class="n">${vnd(p.ip)}</td><td class="n">${vnd(p.q*p.ip)}</td><td><div class="pay">${p.q>0?`<button class="btn sm" data-act="lkban" data-v="${p.id}">Bán</button>`:''}<button class="btn sm" data-act="lkedit" data-v="${p.id}">Sửa</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="mut">Chưa có linh kiện. Nhập ở bên phải.</td></tr>'}</tbody></table></div>
+<form class="pn form" id="f-pt" autocomplete="off"><h2>Nhập linh kiện</h2>
+<label>Tên linh kiện<input id="pt-n" list="ptl" placeholder="Pin iPhone 8, Màn iPhone 11…"></label><datalist id="ptl">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+<div class="row"><label>Số lượng<input id="pt-q" inputmode="numeric" value="1"></label><label>Giá nhập mỗi cái<input id="pt-p" class="mny" inputmode="decimal" placeholder="180 = 180.000đ"><span class="hint"></span></label></div>
+<div class="ln"><span>Thành tiền (ghi vào sổ chi)</span><b id="pt-t">0đ</b></div>
+<button class="btn pri">Nhập kho</button></form></div>`};
+B['linh-kien']=()=>{const ed=!!$('tr.ed');if(ed){if(ps){edKeys('lkbok','lkbcancel','#e-sp2');const u=()=>{const q=parseInt($('#e-sq').value.replace(/\D/g,''))||0,s=money($('#e-sp2').value);$('#e-st').textContent=q&&s?`Thu ${vnd(q*s)}`:''};$('tr.ed').addEventListener('input',u);u()}else edKeys('lksave','lkcancel','#e-pq')}
+const qn=()=>parseInt($('#pt-q').value.replace(/\D/g,''))||0,upd=()=>{$('#pt-t').textContent=vnd(qn()*money($('#pt-p').value))};
+$('#f-pt').addEventListener('input',upd);
+$('#pt-n').addEventListener('change',()=>{const p=parts.find(x=>fold(x.n)===fold($('#pt-n').value.trim()));const f=$('#pt-p');if(p&&!f.value){f.value=p.ip.toLocaleString('vi-VN');f.dispatchEvent(new Event('input',{bubbles:true}))}});
+$('#f-pt').onsubmit=e=>{e.preventDefault();const n=$('#pt-n').value.trim(),q=qn(),ip=money($('#pt-p').value);
+if(!n){toast('Thiếu tên linh kiện');$('#pt-n').focus();return}if(q<1){toast('Số lượng phải từ 1');$('#pt-q').focus();return}if(!ip){toast('Thiếu giá nhập');$('#pt-p').focus();return}
+let p=parts.find(x=>fold(x.n)===fold(n));if(p){p.ip=Math.round((Math.max(0,p.q)*p.ip+q*ip)/(Math.max(0,p.q)+q));p.q=Math.max(0,p.q)+q}else parts.push(p={id:uid('P'),n,q,ip,in:D(0)});
+addLed('chi',q*ip,`Nhập linh kiện: ${q} × ${p.n}`);toast(`Đã nhập ${q} ${p.n} · còn ${p.q}`);render();$('#pt-n').focus()};
+if(fresh&&!ed)$('#pt-n').focus()};
+/* Bán lẻ linh kiện / phụ kiện: trừ kho, ghi thu, doanh thu = giá bán, vốn = giá vốn trong kho */
+const lastRetail=p=>{const o=out.filter(x=>x.pid===p.id&&x.sp).pop();return o?Math.round(o.sp/o.q):0};
+const sellPart=()=>{const p=parts.find(x=>x.id===ps);if(!p)return;const q=parseInt($('#e-sq').value.replace(/\D/g,''))||0,s=money($('#e-sp2').value),cu=$('#e-sc').value.trim()||'Khách lẻ';
+if(q<1){toast('Số lượng phải từ 1');$('#e-sq').focus();return}if(q>p.q){toast(`Kho chỉ còn ${p.q} ${p.n}`);$('#e-sq').focus();return}if(!s){toast('Thiếu giá bán');$('#e-sp2').focus();return}
+p.q-=q;out.push({id:uid('O'),dt:D(0),pid:p.id,n:p.n,q,a:q*p.ip,sp:q*s,cu});addLed('thu',q*s,`Bán ${q} ${p.n} · ${cu}`);ps='';toast(`Đã bán ${q} ${p.n} · lãi ${vnd(q*(s-p.ip))} · còn ${p.q}`);render()};
+const savePart=()=>{const p=parts.find(x=>x.id===pe);if(!p)return;const n=$('#e-pn').value.trim(),qs=$('#e-pq').value.replace(/\D/g,''),ip=money($('#e-pp').value);
+if(!n){toast('Thiếu tên linh kiện');$('#e-pn').focus();return}if(qs===''){toast('Thiếu số lượng');$('#e-pq').focus();return}if(!ip){toast('Thiếu giá vốn');$('#e-pp').focus();return}
+if(parts.some(x=>x!==p&&fold(x.n)===fold(n))){toast('Tên này trùng với linh kiện khác');$('#e-pn').focus();return}
+Object.assign(p,{n,q:+qs,ip});pe='';toast('Đã lưu linh kiện');render()};
+
+/* ---------- Thu / Chi ---------- */
+V['thu-chi']=()=>{const day=lday||ymd(D(0)),isT=day===ymd(D(0)),L=ledOf(day),thu=L.filter(l=>l.k==='thu'),chi=L.filter(l=>l.k==='chi');
+return `<h1>Thu / Chi ngày ${dfull(toDate(day))}</h1><p class="lead">Bán, nhập, trả máy sửa, thu nợ đều tự ghi vào đây. Xem ngày khác: <input type="date" id="ld" value="${day}" style="width:auto;height:38px;display:inline-block"></p>
+<div class="figs"><div class="pn fg"><span>Tổng thu</span><b class="pos">${vnd(sum(thu,l=>l.a))}</b><small>${thu.length} khoản</small></div><div class="pn fg"><span>Tổng chi</span><b class="neg">${vnd(sum(chi,l=>l.a))}</b><small>${chi.length} khoản</small></div><div class="pn fg"><span>Tiền mặt ròng</span><b>${vnd(sum(L.filter(l=>l.h!=='CK'),l=>l.k==='thu'?l.a:-l.a))}</b><small>Phải khớp với két</small></div><div class="pn fg"><span>Chuyển khoản ròng</span><b>${vnd(sum(L.filter(l=>l.h==='CK'),l=>l.k==='thu'?l.a:-l.a))}</b><small>Đối chiếu sao kê</small></div></div>
+<div class="two"><div class="pn"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin-right:auto">Sổ ${isT?'hôm nay':'ngày '+ddmm(toDate(day))}</h2>${L.length?'<button class="btn sm" data-act="lcopy">Sao chép</button><button class="btn sm" data-act="ltxt">Lưu file .txt</button>':''}</div>${ledRows(L.slice().reverse())}</div>
+<form class="pn form" id="f-lc" autocomplete="off"><h2>Ghi khoản khác (hôm nay)</h2><div class="seg" data-g="lk"><button type="button" data-v="thu" aria-pressed="false">Thu</button><button type="button" data-v="chi" aria-pressed="true">Chi</button></div>
+<label>Số tiền<input id="l-a" class="mny" inputmode="decimal" placeholder="450 = 450.000đ"><span class="hint"></span></label><label>Nội dung<input id="l-n" placeholder="Tiền điện, ship linh kiện…"></label>
+<button class="btn pri">Ghi sổ</button></form></div>`};
+B['thu-chi']=()=>{$('#ld').onchange=e=>{lday=e.target.value;le='';render()};const ed=!!$('tr.ed');if(ed)edKeys('lsave','lcancel','#e-la');
+$('#f-lc').onsubmit=e=>{e.preventDefault();const a=money($('#l-a').value);if(!a){toast('Thiếu số tiền');$('#l-a').focus();return}addLed(seg('lk'),a,$('#l-n').value.trim()||'Không ghi chú').x=1;lday='';toast('Đã ghi sổ');render()};if(fresh&&!ed)$('#l-a').focus()};
+
+/* ---------- điều hướng ---------- */
+const render=f=>{fresh=!!f;const v=$('#v'),y=v.scrollTop,h=decodeURIComponent(location.hash.slice(1))||'tong-quan';let k=h,arg;
+if(h.startsWith('imei-')){k='imei';arg=h.slice(5)}else if(h.startsWith('khach-')){k='khach';arg=h.slice(6)}
+if(!V[k])k='tong-quan';v.innerHTML=V[k](arg);if(B[k])B[k](arg);pre='';prePh='';v.scrollTop=fresh?0:y;
+$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===k));
+$('#c-sua').textContent=tk.filter(t=>OPEN(t.s)).length||'';$('#c-no').textContent=debt.filter(x=>x.a>0).length||'';
+$('#c-kho').textContent=dev.filter(d=>!d.sold).length;$('#c-sim').textContent=sims.filter(s=>!s.sp).length;$('#c-lk').textContent=sum(parts,p=>p.q)||'';persist()};
+const go=r=>{if(location.hash.slice(1)===r)render(true);else location.hash=r};
+addEventListener('hashchange',()=>{document.body.classList.remove('nav');if(loaded)render(true)});
+/* menu ☰ trên điện thoại */
+$('#mnu').onclick=()=>document.body.classList.toggle('nav');$('#scrim').onclick=()=>document.body.classList.remove('nav');
+$('#nav').addEventListener('click',e=>{if(e.target.closest('a'))document.body.classList.remove('nav')});
+
+const info=()=>api('info').then(i=>{$('#bk').textContent=i?`Dữ liệu: ${i.dir}. Sao lưu gần nhất: ${i.last||'chưa có'}`:'Chế độ xem thử (không lưu)'}).catch(()=>{});
+const act=(k,v,el)=>{if(k==='kf'){kf=v;ke='';render()}
+else if(k==='ppay'){pk=v;render()}
+else if(k==='pok')payTicket(v)
+else if(k==='pcancel'){pk='';render()}
+else if(k==='kedit'){ke=v;render()}
+else if(k==='kcancel'){ke='';render()}
+else if(k==='ksave')saveDev()
+else if(k==='kdel'){if(!armed(el))return;const i=dev.findIndex(x=>x.i===ke);if(i>=0){const d=dev.splice(i,1)[0];toast(`Đã xóa ${d.m} ${d.c} khỏi kho`)}ke='';render()}
+else if(k==='lcopy'){try{copyText(ledText()).then(()=>toast('Đã sao chép sổ, dán vào Zalo / Excel / Notepad'),()=>toast('Không sao chép được'))}catch(e){toast('Không sao chép được')}}
+else if(k==='ltxt'){const day=lday||ymd(D(0));api('saveText',{name:'So thu chi '+day.split('-').reverse().join('-')+'.txt',text:ledText()}).then(f=>{if(f)toast('Đã lưu: '+f)}).catch(e=>toast('Lưu file lỗi: '+e.message,1))}
+else if(k==='dbf'){bf=v;render()}
+else if(k==='dbo'){bo=!bo;render()}
+else if(k==='dclr'){bfrom='';bto='';render()}
+else if(k==='dcopy'){try{copyText(salesText()).then(()=>toast('Đã sao chép danh sách'),()=>toast('Không sao chép được'))}catch(e){toast('Không sao chép được')}}
+else if(k==='dtxt'){api('saveText',{name:'Da ban '+ymd(D(0)).split('-').reverse().join('-')+'.txt',text:salesText()}).then(f=>{if(f)toast('Đã lưu: '+f)}).catch(e=>toast('Lưu file lỗi: '+e.message,1))}
+else if(k==='lkban'){ps=v;pe='';render()}
+else if(k==='lkbcancel'){ps='';render()}
+else if(k==='lkbok')sellPart()
+else if(k==='lkedit'){pe=v;ps='';render()}
+else if(k==='lkcancel'){pe='';render()}
+else if(k==='lksave')savePart()
+else if(k==='lkdel'){if(!armed(el))return;const i=parts.findIndex(x=>x.id===pe);if(i>=0){const p=parts.splice(i,1)[0];toast(`Đã xóa ${p.n} khỏi kho`)}pe='';render()}
+else if(k==='ledit'){le=v;render()}
+else if(k==='lcancel'){le='';render()}
+else if(k==='lsave')saveLed()
+else if(k==='ldel'){if(!armed(el))return;const i=led.findIndex(x=>x.id===le);if(i>=0)led.splice(i,1);le='';toast('Đã xóa khoản thu/chi');render()}
+else if(k==='dedit'){de=v;render()}
+else if(k==='dcancel'){de='';render()}
+else if(k==='dsave')saveDebt()
+else if(k==='ddel'){if(!armed(el))return;const i=debt.findIndex(x=>x.id===de);if(i>=0)debt.splice(i,1);de='';toast('Đã xóa khoản công nợ');render()}
+else if(k==='sf'){sf=v;se=-1;render()}
+else if(k==='sbuy'){const sb=$('#sb-n');sb.value=v;sb.dispatchEvent(new Event('input',{bubbles:true}));$('#f-sb').scrollIntoView({block:'nearest'});$('#sb-p').focus();$('#sb-p').select()}
+else if(k==='sedit'){se=+v;render()}
+else if(k==='scancel'){se=-1;render()}
+else if(k==='ssave'){const s=sims[+v],n=$('#e-n').value.replace(/\D/g,''),ip=money($('#e-ip').value,1),sp=money($('#e-sp').value,1);
+if(!/^0\d{9,10}$/.test(n)){toast('Số SIM chưa đúng');$('#e-n').focus();return}if(sims.some((x,j)=>j!==+v&&x.n===n)){toast('Số này trùng với SIM khác');$('#e-n').focus();return}if(!ip){toast('Thiếu giá nhập');$('#e-ip').focus();return}
+const ow=money($('#e-ow').value),cuN=$('#e-cu').value.trim();if(sp&&ow>sp+money($('#e-nap').value)){toast('Còn nợ không được lớn hơn tổng khách phải trả');$('#e-ow').focus();return}if(sp&&ow&&!cuN){toast('Còn nợ thì cần tên khách');$('#e-cu').focus();return}
+Object.assign(s,{n,nw:$('#e-w').value,ip});if(sp){s.nap=money($('#e-nap').value,1);s.cu=cuN||'Khách lẻ';if(!s.sp)s.d=D(0);s.sp=sp;fixSimDebt(s,ow)}else{const L=simDebt(s);if(L)L.a=0;Object.assign(s,{sp:null,nap:0,cu:'',d:null})}
+se=-1;toast(`Đã lưu SIM ${fp(n)}`);render()}
+else if(k==='sdel'){if(!el.dataset.ok){el.dataset.ok=1;el.textContent='Chắc chắn xóa?';el.classList.add('pri');setTimeout(()=>{if(el.isConnected){delete el.dataset.ok;el.textContent='Xóa';el.classList.remove('pri')}},3000);return}const s=sims.splice(+v,1)[0];se=-1;toast(`Đã xóa SIM ${fp(s.n)}`);render()}
+else if(k==='mv'){const t=tk.find(x=>x.id===v);if(t)mv(v,SK[SK.indexOf(t.s)+1])}
+else if(k==='thu'){const x=debt[+v],a=Math.min(money($('#d-'+v).value),x.a);if(!a)return;x.a-=a;addLed(x.k==='thu'?'thu':'chi',a,`${x.k==='thu'?'Thu nợ':'Trả nợ'} ${dn(x)}`);toast(`${x.k==='thu'?'Đã thu':'Đã trả'} ${vnd(a)}`);render()}
+else if(k==='copy'){try{copyText(v).then(()=>toast('Đã sao chép IMEI'),()=>toast('Không sao chép được'))}catch(e){toast('Không sao chép được')}}
+else if(k==='bk'){api('backupTo').then(f=>{if(f){toast('Đã sao lưu: '+f);info()}}).catch(e=>toast('Sao lưu lỗi: '+e.message,1))}
+else if(k==='od'){api('openDir')}};
+document.addEventListener('click',e=>{const sb=e.target.closest('.seg button');if(sb){sb.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sb));sb.dispatchEvent(new Event('input',{bubbles:true}));return}
+const a=e.target.closest('[data-act]');if(a){act(a.dataset.act,a.dataset.v,a);return}
+if(e.target.closest('tr.ed'))return;
+const g=e.target.closest('[data-go]');if(g){e.preventDefault();pre=g.dataset.pre||'';prePh=g.dataset.ph||'';go(g.dataset.go)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('mny')){const h=t.parentElement.querySelector('.hint');if(h){h.textContent=t.value?'= '+vnd(money(t.value,t.dataset.k)):'';h.className='hint'}}});
+
+/* ---------- tìm kiếm ---------- */
+const q=$('#q'),res=$('#res'),qk=$('#qk');let hits=[],sel=0;
+const drawRes=()=>{res.innerHTML=hits.length?hits.map((h,i)=>`<div class="${i===sel?'sel':''}" data-i="${i}"><i>${h.k}</i><span>${esc(h.t)}</span><small>${esc(h.s)}</small></div>`).join(''):'<div><i></i><span class="mut">Không thấy kết quả</span></div>';res.hidden=false};
+q.addEventListener('input',()=>{const s=q.value.trim(),dg=s.replace(/\D/g,''),num=/^[\d\s.]+$/.test(s),f=fold(s);
+qk.textContent=!s?'':num&&dg.length===15?'IMEI':num&&/^0\d{9,10}$/.test(dg)?'SĐT / SIM':/^s-?\d/i.test(s)?'Phiếu sửa':num?'Số':'Từ khoá';
+hits=[];sel=0;if(!s){res.hidden=true;return}
+dev.forEach(d=>{if(num?dg.length>=3&&d.i.includes(dg):fold(`${d.m} ${d.c} ${d.col} ${d.i} ${d.sold?sn(d.sold):''}`).includes(f))hits.push({k:'Máy',t:`${d.m} ${d.c} · ${d.col}`,s:`${devLabel(d)} · ${d.sold?'đã bán cho '+sn(d.sold):'trong kho '+age(d.in)+' ngày'}`,r:'imei-'+d.i})});
+cust.forEach(c=>{if(num?dg.length>=3&&c.p.includes(dg):fold(c.n).includes(f))hits.push({k:'Khách',t:c.n,s:fp(c.p),r:'khach-'+c.p})});
+sims.forEach(x=>{if(num?dg.length>=3&&x.n.includes(dg):fold(x.cu).includes(f))hits.push({k:'SIM',t:`${fp(x.n)} · ${x.nw}`,s:x.sp?`Đã bán cho ${x.cu} ngày ${dfull(x.d)}`:`Còn hàng · vốn ${vnd(x.ip)}`,r:'sim',pre:x.sp?'':x.n})});
+const fi=f.replace(/[-\s]/g,'');tk.forEach(t=>{if(!num&&fi.length>1&&(fold(t.id).replace('-','').includes(fi)||fold(t.nm).includes(f)))hits.push({k:'Phiếu',t:`${t.id} · ${t.m} · ${tn(t)}`,s:`${t.x} · ${SS[t.s]}`,r:'sua'})});
+if(num&&dg.length===15&&!dev.some(d=>d.i===dg))hits.unshift({k:'Mới',t:'Nhập máy mới với IMEI này',s:okImei(dg)?'IMEI hợp lệ, chưa từng qua shop':'IMEI sai số kiểm tra',r:'nhap',pre:dg});
+hits=hits.slice(0,8);drawRes()});
+const openHit=h=>{if(!h)return;pre=h.pre||'';prePh=h.ph||'';q.value='';qk.textContent='';res.hidden=true;q.blur();go(h.r)};
+q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(hits.length){sel=(sel+(e.key==='ArrowDown'?1:hits.length-1))%hits.length;drawRes()}}else if(e.key==='Enter'){e.preventDefault();openHit(hits[sel])}else if(e.key==='Escape'){q.value='';qk.textContent='';res.hidden=true;q.blur()}});
+res.addEventListener('mousedown',e=>{const d=e.target.closest('[data-i]');if(d){e.preventDefault();openHit(hits[+d.dataset.i])}});
+q.addEventListener('blur',()=>setTimeout(()=>{res.hidden=true},150));
+q.addEventListener('focus',()=>{if(q.value.trim())res.hidden=false});
+addEventListener('keydown',e=>{const m={F2:'nhap',F3:'ban',F4:'sua',F5:'thu-chi',F6:'sim'}[e.key];if(m){e.preventDefault();go(m);return}
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();q.focus();q.select();return}
+const inF=/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'');if(!inF&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.key==='/'||/^\d$/.test(e.key))){if(e.key==='/')e.preventDefault();q.focus()}});
+const tick=()=>{const d=new Date();$('#clk').textContent=cap(d.toLocaleDateString('vi-VN',{weekday:'short'}))+', '+dfull(d)+' · '+d.toTimeString().slice(0,5)};tick();setInterval(tick,15000);
+
+/* ---------- khởi động ---------- */
+api('load').then(data=>{if(data){const r=revive(data);for(const k in DB)if(Array.isArray(r[k]))DB[k].push(...r[k])}snapshot();loaded=true;mergeSimAdj();linkDebts();render(true);info()})
+.catch(e=>{$('#v').innerHTML=`<h1>Không mở được dữ liệu</h1><p class="lead">${esc(e.message)}</p>`});
+}
+</script>
+</body></html>
