@@ -316,7 +316,8 @@ ${empty?`<div class="welcome"><h2>Chào mừng đến với Phong Táo</h2>Dữ 
 <div class="pn fg"><span>Doanh thu</span><b>${vnd(S.rev)}</b><small>${S.dv} máy · ${S.tk} phiếu sửa · ${S.sim} SIM${S.pk?` · ${S.pk} phụ kiện`:''}</small></div>
 <div class="pn fg"><span>Lợi nhuận</span><b class="${LN<0?'neg':'pos'}">${vnd(LN)}</b><small>Doanh thu − Vốn${kChi?' − chi khác '+vnd(kChi):''}${kThu?' + thu khác '+vnd(kThu):''}</small></div>
 <div class="pn fg"><span>Vốn trong kho</span><b>${vnd(sum(st,cost)+sum(simSt,s=>s.ip)+sum(parts,p=>Math.max(0,p.q)*p.ip))}</b><small>${st.length} máy · ${simSt.length} SIM · ${sum(parts,p=>Math.max(0,p.q))} linh kiện đang tồn</small></div>
-<button class="pn fg" data-go="cong-no" style="text-align:left;cursor:pointer;font:inherit;color:inherit"><span>Công nợ</span><b class="${nThu.length?'neg':''}">${vnd(sum(nThu,x=>x.a))}</b><small>${nThu.length} khách đang nợ shop${nTra.length?` · shop nợ ${vnd(sum(nTra,x=>x.a))}`:''}</small></button></div>`};
+<button class="pn fg" data-go="cong-no" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;cursor:pointer;font:inherit;color:inherit"><span>Công nợ</span><b class="${nThu.length?'neg':''}">${vnd(sum(nThu,x=>x.a))}</b><small>${nThu.length} khách đang nợ shop${nTra.length?` · shop nợ ${vnd(sum(nTra,x=>x.a))}`:''}</small></button>
+<div class="pn fg"><span>Doanh thu dự kiến</span><b>${vnd(S.rev+sum(st,d=>d.lp||0))}</b><small>Bán hết ${st.length} máy tồn thu thêm ${vnd(sum(st,d=>d.lp||0))} theo giá niêm yết</small></div></div>`};
 
 /* ---------- Hồ sơ IMEI ---------- */
 V.imei=i=>{const d=dev.find(x=>x.i===i);
